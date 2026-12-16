@@ -27,25 +27,40 @@ pure cubic m. For odd m an eight-position solution is minimum weight.
 Here $D_8(m)$ always means minimum degree at weight eight.
 
 Take $t\ge7$, $t\equiv3\bmod4$, $(t,15)=1$. Set
-$$b=(t^2+3)/4,\quad d=b-2,\quad n=(1+b^2)/2,\quad
-u=((t-1)^2+4)/8,\quad v=((t+1)^2+4)/4.$$
+
+$$
+b=(t^2+3)/4,\quad d=b-2,\quad n=(1+b^2)/2,\quad
+u=((t-1)^2+4)/8,\quad v=((t+1)^2+4)/4.
+$$
+
 The residues of t modulo four make u,v integral and odd. The other
 three are odd by odd-square residues modulo eight. Expansion gives
 $uv=n$ and $t^2+d^2=1+b^2$. The pair b,d differs by two.
 Any prime common to t and b or d would divide 3 or 5 respectively.
 Since t is a unit at 3 and 5, reducing its square at both primes also
 shows $(F,30)=1$ for $F=btd$. Define
-$$H=2F,\qquad N=n(t^2-1)(b^2-t^2)/4.$$
+
+$$
+H=2F,\qquad N=n(t^2-1)(b^2-t^2)/4.
+$$
+
 Then N is even. At primes dividing t,b,d respectively the residues
 of N are $-225/2048,-3/2,-5/2$, using $b=3/4$, $t^2=-3$, or
 $(b,t^2)=(2,5)$. All are units there. In particular $(N,H)=2$
 and $u,v$ are units mod H. There is a unique odd unit $\alpha\bmod H$
 with $v\alpha=-u\bmod b$ and $v\alpha=u\bmod td$.
 The F6 progression intercept is $N+\alpha$ modulo H.
+For example at t=11 the values are H=19778, N=12121200 and α=2173.
+The intercept is 19237, which would give the wrong factor test
+if used in place of α.
 
 For $\sigma=\pm1$ require $L>0$, L and K odd, $\sigma m=N+LK$,
 and $K\equiv\alpha L\bmod H$. With signed K put
-$$x=(uL+vK)/(2b),\qquad y=(vK-uL)/(2td),\qquad z=(t^2y-x)/n.$$
+
+$$
+x=(uL+vK)/(2b),\qquad y=(vK-uL)/(2td),\qquad z=(t^2y-x)/n.
+$$
+
 The first two divisions are exact by the oddness and congruences.
 Since $bx+tdy=vK$, x,y have opposite parities. The numerator of z
 times $2btd$ is $t[(bt-d)vK-(bt+d)uL]$. The identities
@@ -57,9 +72,13 @@ $E_i=M_i-(D_i+1)/2,\ O_i=E_i+D_i$. The first two D are 1 mod four,
 the last two −1, so the E are even and O odd. The sums of D and of
 $D_i M_i$ vanish, the second by $nz=t^2y-x$. The midpoints are
 $M_i-1/2$. Expanding about them cancels the first two moments and gives
-$$\frac16\sum_i(O_i^3-E_i^3)
+
+$$
+\frac16\sum_i(O_i^3-E_i^3)
 =\frac{\sum D_i^3}{24}+\frac{\sum D_iM_i^2}{2}
-=N+\frac{b^2x^2-t^2d^2y^2}{n}=N+LK.$$
+=N+\frac{b^2x^2-t^2d^2y^2}{n}=N+LK.
+$$
+
 For the middle equality use the zero sum of D to factor the sum of
 cubes, and substitute nz to complete the square. For the last,
 $bx-tdy=uL$. Test distinctness before taking a set. Shift by the
@@ -127,7 +146,13 @@ satisfying $r^j-N=\alpha\lambda^2\bmod H$. For primes p in the
 class, an **actual** positive divisor $L\equiv\lambda\bmod H$ of
 $p^j-N$ makes $K=(p^j-N)/L$ satisfy $K\equiv\alpha L\bmod H$.
 Only the unit hypothesis permits this cancellation. Practical search
-also tests the original congruence directly for nonunits.
+also tests the original congruence directly for nonunits. At t=7
+the valid word for 5927 has $L=7$, $K=-16639$ and $\gcd(L,H)=7$.
+Conversely $L=2055$ gives the same local square as 53 at 599983,
+but fails the divisibility test. Even valid divisors alone are
+insufficient. At t=7, L=1 and K=−661 the raw coefficient is 121739
+and two positions coincide (parameter 60 in the progression).
+This rejects that particular word.
 
 Take auxiliary primes $\ell\equiv\lambda\bmod H,\ \ell\equiv1\bmod8N$.
 The common gcd of the moduli is 2. Both residues are odd units,
@@ -141,7 +166,11 @@ transfers the symbol of each odd prime factor of N to the symbol of
 For a **fixed finite** list Q of these primes, CRT and equidistribution
 in the fixed combined modulus give the exact limiting conditional
 fraction avoiding every root,
-$$\prod_{\ell\in Q}\left(1-\frac{j}{\ell-1}\right).$$
+
+$$
+\prod_{\ell\in Q}\left(1-\frac{j}{\ell-1}\right).
+$$
+
 Inputs dividing the combined modulus are negligible. Each root hit
 provides $L=\ell$, losing at most finitely many p by the slope argument.
 To require degree at most $\epsilon p^j$ first discard
@@ -165,8 +194,12 @@ The complete character sums before scaling are zero for j=1 and −1
 for j=2. Indeed $y^2=x^2-N$ has exactly q−1 solutions by factoring
 $(x-y)(x+y)=N$ and using invertibility of 2. Remove x=0 and use
 $\chi(A^{-1})=\chi(A)$ to get
-$$c_1=(q-2-\chi(-AN))/2,\qquad
-c_2=(q-2-\chi(A)-\chi(N)-\chi(-AN))/2.$$
+
+$$
+c_1=(q-2-\chi(-AN))/2,\qquad
+c_2=(q-2-\chi(A)-\chi(N)-\chi(-AN))/2.
+$$
+
 A nonzero root λ lifts for every lift of x. At each step the correction
 in λ solves a linear equation with coefficient $2A\lambda$ invertible.
 A nonsolution mod q cannot lift. Modulo two every odd input works.
@@ -185,9 +218,22 @@ are failure probabilities for **local** tests in the limiting
 distribution of input primes. The fixed-template lemma loses density
 zero for each of the finitely many successful classes. A union bound
 therefore gives joint lower relative density
-$$1-f_1-f_2=0.9999489988052513\ldots>0.99994.$$
-No independence of the two exponents is used. This is neither a
-finite hit rate nor a conjecture that prime triples persist.
+
+$$
+1-f_1-f_2=0.9999489988052513\ldots>0.99994.
+$$
+
+No independence of the two exponents is used. The result gives
+an asymptotic lower bound without requiring infinitely many such
+prime triples. These checkpoints show the local failure products,
+rounded here and stored as reduced fractions in the certificate.
+
+| Kept | Final t | $f_1$ | $f_2$ |
+|---:|---:|---:|---:|
+| 1 | 7 | .9444444444 | .9333333333 |
+| 10 | 419 | .2925623902 | .2893161673 |
+| 40 | 10711 | .0053505941 | .0052912472 |
+| 80 | 32371 | .00002564280806 | .00002535838669 |
 
 ## 4. Arbitrarily large mass without prime triples (C2.3)
 
@@ -248,9 +294,13 @@ For fixed Y first fix any ε>0 and finite auxiliary lists separately
 for each eligible reduced class and exponent. The solver eventually
 includes every fixed template and divisor in use. The upper limiting
 fraction of inputs missing either degree guarantee is bounded by
-$$\sum_{j=1,2}\left[e^{-S_j(Y)}
+
+$$
+\sum_{j=1,2}\left[e^{-S_j(Y)}
  +\sum_{t}\sum_{r\ {\rm eligible}}\frac{1}{\varphi(H_t)}
-   \prod_{\ell\in Q_{t,r,j}}\left(1-\frac{j}{\ell-1}\right)\right].$$
+   \prod_{\ell\in Q_{t,r,j}}\left(1-\frac{j}{\ell-1}\right)\right].
+$$
+
 The first term uses CRT at fixed Y and $1-x\le e^{-x}$. The second
 overcounts failures in eligible classes. Expand the finite lists
 after taking the input limit, then let Y grow. The result is zero.

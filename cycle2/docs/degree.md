@@ -2,7 +2,11 @@
 
 **C2.4 (input from the brief, checked).** Fix $0<c<1/4$. For a
 relative-density-one set of primes p, simultaneously for j=1,2,
-$$D_8(p^j)\le p^{j-c}.$$
+
+$$
+D_8(p^j)\le p^{j-c}.
+$$
+
 Part II checks the proposed Bombieri–Vinogradov route.
 
 **C2.6 (subsequent extension in this cycle).** The same conclusion
@@ -49,7 +53,11 @@ others and modulo 8. If only 2 has odd valuation, use 5 modulo 8 and
 sum on units vanishes. Partial summation of the fixed progression
 prime theorem gives harmonic mass $h/\varphi(8N_t)+o(1)$ per reduced
 class in this interval. In particular
-$$k h+o(1)\le \sum_q R_q/q\le 2k h+o(1).$$
+
+$$
+k h+o(1)\le \sum_q R_q/q\le 2k h+o(1).
+$$
+
 Replacing q by q−1 in the denominator changes this by
 $O(k\sum_{n\ge X^a}n^{-2})=o(1)$. The two normalizations will be
 used in different probability spaces.
@@ -76,8 +84,12 @@ $1/2+2b_0<1$. No pointwise estimate for a moving progression is used.
 
 The main terms per root are $X/\varphi(Mq)$ and
 $X/\varphi(Mqq')$. Division by the fixed-class mass now gives
-$$\mathbb E Z=\mu+o(1),\qquad
-\mathbb E Z(Z-1)=\sum_{q\ne q'}u_q u_{q'}+o(1).$$
+
+$$
+\mathbb E Z=\mu+o(1),\qquad
+\mathbb E Z(Z-1)=\sum_{q\ne q'}u_q u_{q'}+o(1).
+$$
+
 All main sums are bounded for fixed k. Hence
 $\operatorname{Var}Z=\mu-\sum u_q^2+o(1)$ and the probability of zero
 is at most $1/(kh)+o(1)$. The ratio of largest to smallest log weights
@@ -104,20 +116,26 @@ nonnegative moment needs an upper bound. In particular we need no
 asymptotic for primes in progressions to moduli near X.
 
 Here is the complete weight construction, a form of
-[Selberg's square sieve weight](sources.md#analytic-inputs).
+[Selberg's upper-bound sieve](sources.md#analytic-inputs).
 Let $\mathcal D$ be the squarefree $d\le z$ coprime to M, including 1.
 For an integer l define
+
 $$
 C_d(l)=\prod_{s\mid d,\ s\ {\rm prime}}(s\,1_{s\mid l}-1),\quad
 G=\sum_{d\in\mathcal D}\frac1{\varphi(d)},\quad
 W(l)=\left(\frac1G\sum_{d\in\mathcal D}
             \frac{\mu_{\rm Mob}(d)C_d(l)}{\varphi(d)}\right)^2 .
 $$
+
 Here $\mu_{\rm Mob}$ is the Möbius function. The weight is nonnegative
 and is 1 on primes above z, because there $C_d=\mu_{\rm Mob}(d)$.
 Grouping the series of 1/n by squarefree radical gives
-$$G\ \ge\sum_{n\le z,\ (n,M)=1}1/n
-       =(\varphi(M)/M)\log z+O_M(1).$$
+
+$$
+G\ \ge\sum_{n\le z,\ (n,M)=1}1/n
+       =(\varphi(M)/M)\log z+O_M(1).
+$$
+
 Indeed the unrestricted positive integers with radical d contribute
 exactly $\prod_{s\mid d}(s-1)^{-1}$ by geometric series, and finite
 inclusion–exclusion gives the last equality. The dependence on M
@@ -131,8 +149,12 @@ $C_d C_e$ equals zero for $d\ne e$ and $\varphi(d)$ for $d=e$.
 A prime occurring just once gives local mean zero. A repeated prime
 s gives mean square $((s-1)^2+s-1)/s=s-1$. CRT multiplies the means.
 Also $|C_d|\le\varphi(d)$. Consequently
-$$\sum_{\substack{X<l\le2X\\ l\equiv v\bmod MQ}} W(l)
-=\frac{X}{M Q G}+O(z^4).$$
+
+$$
+\sum_{\substack{X<l\le2X\\ l\equiv v\bmod MQ}} W(l)
+=\frac{X}{M Q G}+O(z^4).
+$$
+
 In detail the mean square expands to $G/G^2$. For each pair the
 normalized product $C_d C_e/(\varphi(d)\varphi(e))$ is bounded by 1
 and an incomplete period plus rounding contributes $O([d,e])$.
@@ -142,12 +164,14 @@ The implied constant is absolute and independent of Q.
 Put $v_q=R_q/q$ and $\nu=\sum_q v_q$. Expand the following sum using
 the progression estimate, once for the constant, once per root for
 single events and once per pair of roots for distinct events.
+
 $$
 \sum_{\substack{X<l\le2X\\ l\equiv r\bmod M}}
  W(l)(Z(l)-\nu)^2
 =\frac{X}{MG}\left(\nu-\sum_q v_q^2\right)
  +O_{k,a,b_0}(z^4 X^{2b_0}).
 $$
+
 Indeed the off-diagonal main term is $\nu^2-\sum v_q^2$, the diagonal
 is ν and centering subtracts $\nu^2$. The total multiplicity, including
 the centering terms, is $O_{k,a,b_0}(X^{2b_0})$. The error is
@@ -156,8 +180,12 @@ explains the denominator q instead of q−1. Every prime missing all
 events contributes exactly $\nu^2$ to this nonnegative sum. Divide by
 $\nu^2$ and by the actual prime count in the class,
 $(1+o(1))X/(\varphi(M)\log X)$. The upper fraction is at most
-$$\frac{\varphi(M)\log X}{M G\nu}(1+o(1))+o(1)
-\le \frac{1}{\delta k h}+o(1).$$
+
+$$
+\frac{\varphi(M)\log X}{M G\nu}(1+o(1))+o(1)
+\le \frac{1}{\delta k h}+o(1).
+$$
+
 The M factors have cancelled. The surviving constant is uniform
 as the fixed template family is enlarged **after** the X limit.
 
@@ -178,8 +206,12 @@ One q hit selects t but q alone may have the wrong residue.
 Before using it, require for **every** selected t and every unit
 $u\bmod H_t$ a prime $\ell\le\log X$, outside the factors of M,
 dividing $p^j-N_t$, with
-$$\ell\equiv\lambda_t u^{-1}\pmod{H_t},\qquad
-  \ell\equiv1\pmod{8N_t}.$$
+
+$$
+\ell\equiv\lambda_t u^{-1}\pmod{H_t},\qquad
+  \ell\equiv1\pmod{8N_t}.
+$$
+
 For this fixed finite set of requirements the loss is $o(1)$ by
 [the auxiliary divisor argument](proof.md#2-fixed-template-lemma-c22)
 conditional on r. Indeed first use a fixed finite list per requirement
@@ -191,8 +223,12 @@ class alone need not pass the template test.
 Take u to be the actual residue of q. Then $\ell<q$, so $L=q\ell$
 divides $p^j-N_t$, has the correct unit class and gives the required
 congruence for $K=(p^j-N_t)/L$. For fixed data,
-$$X^a\le L\le X^{b_0}\log X,\quad K=O(X^{j-a}),\qquad
-K/(L+1)\gg X^{j-2b_0}/\log^2 X\longrightarrow\infty.$$
+
+$$
+X^a\le L\le X^{b_0}\log X,\quad K=O(X^{j-a}),\qquad
+K/(L+1)\gg X^{j-2b_0}/\log^2 X\longrightarrow\infty.
+$$
+
 The last inequality uses eventual positivity and $j\ge1>2b_0$.
 Thus the affine slope argument excludes collisions uniformly.
 The bound $C_t(1+L+|K|)$ is $o(X^{j-c})$ since $a>c$ and
@@ -220,3 +256,16 @@ $O(B^4\sqrt P)$ bit operations by the C2.3 arithmetic estimate.
 This is expensive in input bits. The two extra algorithms are
 opt-in modes **power** and **degree** and have no role in the measured
 panels. Do not run them on enormous inputs without budgeting the loop.
+
+**Consequence for a single set.** Even the degree search itself is
+independent of c. Take increasing $c_i\to1/2$ below the endpoint.
+Its exceptional sets (either search misses or exceeds its bound)
+increase with i, and each has density zero by the proof above.
+Choose successive cutoffs so the i-th exceptional fraction is at
+most $1/i$ at every endpoint beyond the i-th cutoff. Between cutoffs
+i and i+1 discard the i-th exceptional set. Earlier discarded primes
+also belong to that set, up to a finite initial segment. The total
+discarded set has density zero. On the remaining set each fixed
+$c<1/2$ works eventually in both columns. This yields
+$D_8(p^j)\le p^{j-1/2+o(1)}$ there, without a rate or a claim at
+$c=1/2$.

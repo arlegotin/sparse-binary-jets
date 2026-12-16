@@ -2,8 +2,8 @@
 
 Checked 16 December 2026. **Priority unresolved.** The owner supplied
 C2.1–C2.5 as proposals for audit, including the 599983 example, sieve
-parameters and benchmark targets. C2.6 and the extra class calculation
-below the progression proof arose during this cycle. The underlying
+parameters and benchmark targets. C2.6 and the additional progression
+residues arose during this cycle. The underlying
 algebra F6–F7 is from the [pinned cycle](../../docs/cubic.md).
 Only the indicated parts of external works are used. No external
 manuscript is needed to run the checker.

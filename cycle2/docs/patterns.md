@@ -7,23 +7,35 @@ coverage of a list that grows with the input.
 
 With the two odd triples $X=Z-h$ and $Y=Z+h$ the norm and cubic
 conditions give integral h,Z,
-$$Z\cdot h=0,\qquad
-m=abc+aZ_2Z_3+bZ_1Z_3+cZ_1Z_2.$$
+
+$$
+Z\cdot h=0,\qquad
+m=abc+aZ_2Z_3+bZ_1Z_3+cZ_1Z_2.
+$$
+
 The odd minus even position differences in the chosen pairing are
 $a+b+c,a-b-c,b-a-c,c-a-b$ by the quartet formula. Their product
-$$\Delta=(c^2-a^2-b^2)^2-4a^2b^2$$
+
+$$
+\Delta=(c^2-a^2-b^2)^2-4a^2b^2
+$$
+
 is odd, hence 1 modulo 4. Suppose Δ is a nonsquare in the integers.
 Then $abc\ne0$ since a zero component makes Δ a square. Eliminating
 $Z_3$ gives
-$$c(m-abc)=-ab(Z_1^2+Z_2^2)+(c^2-a^2-b^2)Z_1Z_2.$$
+
+$$
+c(m-abc)=-ab(Z_1^2+Z_2^2)+(c^2-a^2-b^2)Z_1Z_2.
+$$
+
 Below we may ignore distinctness and the other parity tests.
 
 1. If an odd prime s divides both abc and Δ, permute coordinates so
    $a=0$ in the field. Then $b=\pm c$. Since $bZ_2+cZ_3=0$, also
    $bZ_3+cZ_2=0$, including the case $b=c=0$. Expansion gives $s\mid m$.
    For $m=\sigma p^j$ with $\sigma=\pm1$ and j=1,2 this forces p=s.
-2. Otherwise $(abc,\Delta)=1$. A negative odd square with a minus
-   sign is 3 modulo 4. So $|\Delta|$ has an odd prime factor of odd
+2. Otherwise $(abc,\Delta)=1$. The negative of an odd square
+   is 3 modulo 4. So $|\Delta|$ has an odd prime factor of odd
    valuation. Prescribe auxiliary primes $q\equiv1\bmod8|abc|$, a
    nonresidue at one such factor and 1 at each other prime factor
    of Δ. CRT gives a reduced fixed progression. By reciprocity,
