@@ -202,3 +202,314 @@ def templates(data):
     lower = frac(data["lower_bound"])
     require(lower==1-sum(fails) and lower>Fraction(99994,100000),"threshold")
     return lower
+
+
+# Below this line, independently replay every split search and cross-check controls.
+from functools import lru_cache
+from collections import Counter
+import gzip
+
+PANELS = {"frozen":(2,100000,1),"holdout":(100000,500000,1),
+          "large":(1000000,10000000,100)}
+MODES = ["one","prime","positive","frozen","proof","practical"]
+COLUMNS = ["templates","mod_reject","zero","factor_tests","trials","nondivisor",
+           "wrong_class","collisions","hits","unit_hits","cutoff"]
+BASE = "641edf07ceecbafd274b43673ab1900927c4c60de07f7ba17aa1c2a036f8989f"
+
+
+def sha(b):
+    return sha256(b).hexdigest()
+
+
+def canonical(obj):
+    return (json.dumps(obj,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+
+
+def parse(b):
+    data = json.loads(b)
+    require(canonical(data)==b,"noncanonical document or duplicate keys")
+    return data
+
+
+def population(name):
+    lo,hi,step = PANELS[name]
+    # Odd-only sieve. Entry i stands for 2i+1.
+    composite = bytearray((hi+1)//2)
+    for i in range(1,(isqrt(hi)+1)//2):
+        if not composite[i]:
+            q = 2*i+1
+            first = q*q//2
+            composite[first::q] = b"\1"*len(range(first,len(composite),q))
+    ps = [2*i+1 for i in range((lo+1)//2,len(composite)) if not composite[i]][step-1::step]
+    report = dict(interval=list(PANELS[name]),count=len(ps),first=ps[0],last=ps[-1],
+                  sha256=sha(canonical(ps)))
+    return ps,report
+
+
+def menu(bits):
+    return [t for t in range(7,bits+1) if t%4==3 and t%5 and t%3]
+
+
+def settings(mode):
+    require(mode in MODES,"mode")
+    if mode=="proof":
+        return {"t_max":"bits","L_max":"bits","signs":[1]}
+    return dict(templates=menu(127) if mode=="practical" else [7,11,23,31,43],
+                signs=[1] if mode=="positive" else [1,-1],
+                prime_limit=4093 if mode=="practical" else 1 if mode=="one" else 251,
+                products=mode in {"practical","frozen"},
+                max_trials=16384 if mode=="practical" else None)
+
+
+def configuration(name,desc):
+    paths = ["bench","control","panels","split","certificate","practical"]
+    hashes = {k+".py":sha(Path(__file__).with_name(k+".py").read_bytes()) for k in paths}
+    return dict(schema=2,panel=name,inputs=desc,base=BASE,columns=COLUMNS,
+                methods={m:settings(m) for m in MODES},order=MODES,sources=hashes,
+                comparison={"trials":16384,"wall":600},chunk=500,missing="attempted_without_hit")
+
+
+@lru_cache(maxsize=64)
+def prep(t):
+    _,_,_,_,_,H,N,A = parameters(t)
+    h = H//2
+    checks = []
+    q = 3
+    while h>1:
+        if q*q>h:
+            q = h
+        if h%q==0:
+            checks.append((q,pow(A,-1,q)))
+            while h%q==0:
+                h //= q
+        q += 2
+    return H,N,A,checks
+
+
+@lru_cache(maxsize=3)
+def trial_list(limit):
+    return [x for x in range(3,limit+1,2) if all(x%k for k in range(3,isqrt(x)+1,2))]
+
+
+def extract(a,limit,products):
+    """Alternative enumeration by successive subset products of repeated factors."""
+    divisors = {1}
+    work = 0
+    rest = a
+    for q in trial_list(limit):
+        if rest==1:
+            break
+        work += 1
+        if products:
+            while not rest%q:
+                rest //= q
+                divisors |= {x*q for x in divisors}
+        elif a%q==0:
+            divisors.add(q)
+    if products:
+        divisors |= {a//x for x in divisors}
+    return divisors,work
+
+
+def replay(m,mode,cfg):
+    bits = m.bit_length()
+    best = None
+    tests = reject = factor = trials = miss = wrong = collisions = hits = unit = 0
+    for t in (menu(bits) if mode=="proof" else cfg["templates"]):
+        H,N,A,checks = prep(t)
+        for sig in cfg["signs"]:
+            tests += 1
+            delta = sig*m-N
+            if mode=="proof":
+                values = range(1,bits+1,2)
+            else:
+                if any(pow(delta*inv,(q-1)//2,q)>1 for q,inv in checks):
+                    reject += 1
+                    continue
+                values,cost = extract(abs(delta),cfg["prime_limit"],cfg["products"])
+                factor += cost
+            for L in values:
+                trials += 1
+                K,r = divmod(delta,L)
+                if r:
+                    miss += 1
+                    continue
+                if (K-L*A)%H:
+                    wrong += 1
+                    continue
+                raw = reconstruct(t,L,K)
+                if len(set(raw))<8:
+                    collisions += 1
+                    continue
+                off = -min(raw)
+                if (-1)**(off%2)!=sig:
+                    off += 1
+                s = sorted(x+off for x in raw)
+                key = (s[-1],s,t,L,sig)
+                if best is None or key<best:
+                    best = key
+                hits += 1
+                unit += gcd(L,H)==1
+    require(trials<=16384,"unbudgeted comparison")
+    return best,[tests,reject,0,factor,trials,miss,wrong,collisions,hits,unit,0]
+
+
+def check_fallback(degree,m):
+    # Least odd u>4, v>6 with 3u-5v=m-27. The second product starts odd.
+    v = 7
+    while (m-27+5*v)%3 or m-27+5*v<=12:
+        v += 2
+    u = (m-27+5*v)//3
+    xs = []
+    for start,steps in [(0,[1,3,9]),(14,[1,3,u]),(14+6+u,[1,5,v])]:
+        group = [start]
+        for gap in steps:
+            group += [x+gap for x in group]
+        xs.extend(group)
+    require(number(degree)==max(xs) and len(set(xs))==24 and
+            moments(xs)==[0,0,0,6*m],"control fallback")
+
+
+def check_side(p,j,side,cfg):
+    fallback,traces,hits,winner = side
+    m = p**j
+    if "control" in hits:
+        require(fallback is None and hits["control"]["budget"]=="pinned","old budget")
+        check_word(hits["control"],m)
+    else:
+        check_fallback(fallback,m)
+    for mode,row in hits.items():
+        require(mode in ["control"]+MODES and row["method"]==mode and
+                small(row["j"])==j and number(row["p"])==p,"input metadata")
+    require(len(traces)==len(MODES),"missing trace")
+    for mode,trace in zip(MODES,traces):
+        best,counts = replay(m,mode,cfg[mode])
+        require(canonical(counts)==canonical(trace),"replay counters")
+        require((mode in hits)==(best is not None),"wrong hit or miss")
+        if best:
+            row = hits[mode]
+            s = check_split(row,m)
+            require((s[-1],s,row["t"],number(row["L"]),row["sigma"])==best,"losing candidate")
+            B = m.bit_length()
+            budget = dict(t_max=B,L_max=B) if mode=="proof" else cfg[mode]
+            require(canonical(row["budget"])==canonical(budget),"wrong method budget")
+    selected = min(((number(v["degree"]),list(map(number,v["support"])),k)
+                    for k,v in hits.items()),default=(None,None,None))
+    require(winner==selected[-1],"wrong union")
+    return len(hits)
+
+
+def distribution(pairs):
+    def measure(values):
+        n = len(values)
+        if not n:
+            return None
+        values.sort()
+        return [float(values[k]) if isinstance(values[k],Fraction) else values[k]
+                for k in ((n-1)//2,n-1-n//20,-1)]
+    return dict(n=len(pairs),degree=measure([d for m,d in pairs]),
+                ratio=measure([Fraction(d,m) for m,d in pairs]),
+                input_bits=measure([m.bit_length() for m,d in pairs]),
+                output_bits=measure([d.bit_length() for m,d in pairs]))
+
+
+def summaries(rows):
+    methods = ["control"]+MODES+["union"]
+    ids = {mode:[] for mode in methods}
+    work = {mode:[] for mode in MODES}
+    origins,upper,bits = [],[],[]
+    for j in (1,2):
+        bits.append(distribution([(int(r[0])**j,0) for r in rows])["input_bits"])
+        upper.append(distribution([(int(r[0])**j,int(r[j][0])) for r in rows if r[j][0]]))
+        origins.append(Counter(r[j][3] for r in rows if r[j][3]))
+        for i,mode in enumerate(MODES):
+            traces = [r[j][1][i] for r in rows]
+            result = dict(zip(COLUMNS,map(sum,zip(*traces))))
+            result["max_trials"] = max(t[4] for t in traces)
+            result["nonunit_only"] = sum(t[8]>0==t[9] for t in traces)
+            work[mode].append(result)
+        for mode in methods:
+            sizes = {}
+            for r in rows:
+                _,_,hits,winner = r[j]
+                key = winner if mode=="union" else mode
+                if key in hits:
+                    sizes[int(r[0])] = int(hits[key]["degree"])
+            ids[mode].append(sizes)
+    summary = {}
+    base = ids["control"]
+    joint = set(base[0]).intersection(base[1])
+    for mode,columns in ids.items():
+        both = set(columns[0]).intersection(columns[1])
+        sides = []
+        for j,mapping in enumerate(columns,1):
+            compare = {}
+            for ref in ("control","frozen"):
+                other = ids[ref][j-1]
+                same = [p for p in mapping if p in other]
+                compare[ref] = dict(method=distribution([(p**j,mapping[p]) for p in same]),
+                    reference=distribution([(p**j,other[p]) for p in same]),
+                    shorter=sum(mapping[p]<other[p] for p in same))
+            common = compare["control"]["method"]["n"]
+            sides.append(dict(hits=len(mapping),miss=len(rows)-len(mapping),
+                              new=len(mapping)-common,lost=len(base[j-1])-common,
+                              sizes=distribution([(p**j,d) for p,d in mapping.items()]),
+                              common=compare))
+        summary[mode] = dict(joint=len(both),joint_miss=len(rows)-len(both),
+                             joint_new=len(both-joint),joint_lost=len(joint-both),sides=sides)
+    return dict(methods=summary,work=work,origins=origins,upper_bound_24=upper,input_bits=bits)
+
+
+def verify_panel(folder,name,descriptor):
+    ps,desc = population(name)
+    require(canonical(desc)==canonical(descriptor),"prime panel")
+    cfg = configuration(name,desc)
+    key = sha(canonical(cfg))
+    raw = gzip.decompress((folder/(name+".json.gz")).read_bytes())
+    data = parse(raw)
+    require(data["status"]=="complete" and canonical(data["config"])==canonical(cfg)
+            and data["fingerprint"]==key and small(data["partitions"])==(len(ps)+499)//500,
+            "configuration or partitions")
+    rows = data["rows"]
+    require([number(r[0]) for r in rows]==ps,"missing, reordered or duplicate inputs")
+    count = 0
+    for p,r in zip(ps,rows):
+        require(len(r)==3,"two targets")
+        for j in (1,2):
+            count += check_side(p,j,r[j],cfg["methods"])
+    expected = dict(panel=name,fingerprint=key,raw=sha(raw),count=len(ps),metrics=summaries(rows))
+    require(canonical(expected)==(folder/(name+".json")).read_bytes(),"summary mismatch")
+    timing = parse((folder/(name+".time.json")).read_bytes())
+    require(timing["fingerprint"]==key and timing["panel"]==name and
+            timing["elapsed"]<=600 and timing["control"]["wall"]<=600,"timing scope")
+    if name=="frozen":
+        stats = expected["metrics"]["methods"]
+        for method,expected_hits in [("one",[31,0]),("prime",[49,24]),("positive",[26,13]),
+                                     ("frozen",[66,49])]:
+            require([v["hits"] for v in stats[method]["sides"]]==expected_hits and
+                    stats[method]["joint"]==0,"frozen regression")
+        require([v["new"] for v in stats["frozen"]["sides"]]==[35,49],"frozen gains")
+    print(name,len(ps),"primes,",count,"eight-position records, all traces checked",flush=True)
+
+
+def main(path):
+    manifest = parse(path.read_bytes())
+    folder = path.parent
+    require(small(manifest["schema"])==2 and manifest["priority"]=="unresolved"
+            and manifest["baseline"]=="66d2775dbe05fe3f7dd750790b159a336f8a7ef7","release")
+    names = {"panels.json","templates.json","examples.json"}
+    names.update(p+x for p in PANELS for x in (".json",".json.gz",".time.json"))
+    require(set(manifest["files"])==names,"missing files")
+    for name in sorted(names):
+        require(sha((folder/name).read_bytes())==manifest["files"][name],"digest "+name)
+    examples(parse((folder/"examples.json").read_bytes()))
+    lower = templates(parse((folder/"templates.json").read_bytes()))
+    print("joint progression, collision, nonunit and 80 templates verified,",float(lower),flush=True)
+    descriptors = parse((folder/"panels.json").read_bytes())
+    require(set(descriptors)==set(PANELS),"unknown panel")
+    for name in PANELS:
+        verify_panel(folder,name,descriptors[name])
+
+
+if __name__=="__main__":
+    main(Path(sys.argv[1]))

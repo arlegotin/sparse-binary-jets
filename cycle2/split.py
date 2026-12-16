@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import combinations
-from math import gcd
+from math import gcd, isqrt
 
 from jets.core import integer, jet, powers, word
 
@@ -118,18 +118,28 @@ def progression(t,L):
 
 def proof(m):
     """The unbounded bit-budget algorithm. No primality or table calls."""
-    if integer(m)%2!=1:
+    B = abs(integer(m)).bit_length()
+    return _grid(m,"proof",B,B)
+
+
+def power_search(m):
+    """Separate, more expensive algorithm for the degree theorem."""
+    B = abs(integer(m)).bit_length()
+    return _grid(m,"power",B,isqrt(isqrt(abs(m))))
+
+
+def _grid(m,method,B,bound):
+    if m%2!=1:
         raise ValueError("odd m required")
-    B = abs(m).bit_length()
     best = None
-    stats = dict(templates=0,trials=0,nondivisor=0,wrong_class=0,collisions=0,hits=0)
+    stats = dict(templates=0,trials=0,nondivisor=0,wrong_class=0,collisions=0,hits=0,unit_hits=0)
     sigma = 1 if m>0 else -1
     for t in range(7,B+1,4):
         if gcd(t,15)!=1:
             continue
         a = pattern(t)
         stats["templates"] += 1
-        for L in range(1,B+1,2):
+        for L in range(1,bound+1,2):
             stats["trials"] += 1
             K,r = divmod(abs(m)-a.N,L)
             if r:
@@ -146,7 +156,8 @@ def proof(m):
                 stats["collisions"] += 1
                 continue
             stats["hits"] += 1
+            stats["unit_hits"] += int(gcd(L,a.H)==1)
             if best is None or order(entry)<order(best):
                 best = entry
-    return dict(method="proof",budget=dict(t_max=B,L_max=B),stats=stats,
+    return dict(method=method,budget=dict(t_max=B,L_max=bound),stats=stats,
                 status="minimum_weight" if best else "attempted_without_hit",best=best)
