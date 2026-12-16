@@ -31,7 +31,7 @@ def dense_any(P,ps):
     return result,dict(sha256=sha.hexdigest(),counters=counters),elapsed(start)
 
 
-def run(out=WORK,workers=1,resume=False):
+def run(out=WORK,workers=1,resume=False,reuse_shared=False):
     out=Path(out)
     tool=compile_tool("bounded")
     ps=ids("retrospective")
@@ -40,8 +40,9 @@ def run(out=WORK,workers=1,resume=False):
     costs={}
 
     def scan(name,targets,**kw):
+        reuse=resume or (reuse_shared and name=="retrospective-low")
         rows,reports[name],costs[name]=batch(tool,targets,name,policy="any",
-                                              resume=resume,workers=workers,**kw)
+                                              resume=reuse,workers=workers,**kw)
         return {m:r for m,r in rows.items() if r[3]}
 
     low=scan("retrospective-low",panel,H=64)
@@ -59,7 +60,7 @@ def run(out=WORK,workers=1,resume=False):
     short={m:pick(m) for m in panel}
     bad=[m for m,r in short.items() if not sharp(r[4:],m)]
     P=10000000
-    dense=projection(P,out,resume)
+    dense=projection(P,out,resume or reuse_shared)
     fix,reports["fix"],costs["fix"]=batch(tool,[m for m in bad if m>P],"fix",
                                            resume=resume,workers=workers)
     repairs={m:dense[m] if m<=P else fix[m] for m in bad}

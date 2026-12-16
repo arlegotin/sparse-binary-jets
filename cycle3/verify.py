@@ -544,9 +544,21 @@ def lower(folder,tmp):
     both(r["positive"],37)
     both(r["negative"],-37)
     need(r["positive"][-1]==r["negative"][-1]==1310 and r["cap"]==1309,"degree boundary")
-    data=list(map(int,subprocess.check_output([compile_check("check_37",tmp)]).split()))
+    tool=compile_check("check_37",tmp)
+    data=list(map(int,subprocess.check_output([tool]).split()))
     need(data==[r[k] for k in ("triples","norms","differences","sums")]==
          [11601851,194722,0,0],"lower certificate")
+    examples=read(folder/"degrees.json")
+    need([ex["m"] for ex in examples]==[257,66049,37,16673],"degree examples")
+    for ex in examples:
+        m=ex["m"]
+        d=check(ex["positive"],m)
+        need(check(ex["negative"],-m)==d,"opposite optimum")
+        if m!=37:
+            data=subprocess.check_output([tool,str(m),str(d-1)]).split()
+            need(list(map(int,data[-2:]))==[0,0],"signed product bound")
+        else:
+            need(d==1310,"37 optimum")
 
 
 def intervals(folder,tmp,full,binomial):
@@ -752,7 +764,7 @@ def verify_comparison(folder):
 
 
 def payloads(folder):
-    names=["plan.json","exclusion.json.gz","minimum.json","comparison.json",
+    names=["plan.json","exclusion.json.gz","minimum.json","comparison.json","degrees.json",
            "orbit-prefix.negative.json.gz","orbit-prospective.negative.json.gz"]
     names+=[s+".json" for s in JOBS]+[s+".csv.gz" for s in SEARCHES]
     for name in names:

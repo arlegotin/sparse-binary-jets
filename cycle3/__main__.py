@@ -12,6 +12,9 @@ from .solver import witness,pattern
 def cli():
     p=argparse.ArgumentParser(description="Eight distinct powers for a signed odd cubic jet")
     actions=p.add_subparsers(dest="action",required=True)
+    a=actions.add_parser("degree",help="exhaust all weight-eight words up to an inclusive degree")
+    a.add_argument("--m",required=True,type=parse)
+    a.add_argument("--limit",required=True,type=parse,help="maximum degree from 0 to 1500")
     for name in ("witness","pattern"):
         a=actions.add_parser(name,help="solve one signed odd target" if name=="witness"
                              else "decide a height-limited indefinite nonsquare family")
@@ -50,7 +53,10 @@ def main():
     args=cli()
     name=args.pop("action")
     try:
-        if name in ("witness","pattern"):
+        if name=="degree":
+            from .degree import query
+            data=query(**args)
+        elif name in ("witness","pattern"):
             data=(witness if name=="witness" else pattern)(**args)
         else:
             from . import benchmark,interval,experiments,orbit_run

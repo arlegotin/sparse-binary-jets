@@ -12,7 +12,7 @@ FLAGS = ["-std=c++17","-O3","-DNDEBUG","-Wall","-Wextra"]
 
 
 def compile_tool(tool,sanitize=False):
-    if tool not in ("interval","check_interval","check_37","bounded"):
+    if tool not in ("interval","check_interval","check_37","bounded","degrees","limits"):
         raise ValueError("tool")
     args = [os.environ.get("CXX","c++"),*FLAGS]
     if sanitize:

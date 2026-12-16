@@ -97,13 +97,13 @@ def export(out,name,lines,report,cost):
     return report
 
 
-def run(panel,out=WORK,workers=1,resume=False):
+def run(panel,out=WORK,workers=1,resume=False,reuse_projection=False):
     if panel not in PANELS or type(workers) is not int or not 1<=workers<=4:
         raise ValueError("panel settings")
     out=Path(out)
     P=100000000 if panel=="prospective" else 10000000
     ps=ids(panel)
-    dense=projection(P,out,resume)
+    dense=projection(P,out,resume or reuse_projection)
     start=stamp()
     tool=compile_tool("bounded")
     build=elapsed(start)
