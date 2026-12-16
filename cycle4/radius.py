@@ -129,6 +129,9 @@ def _slopes(P,wmax):
 def rows(r,target_sign=1,budget=None):
     """Enumerate through the cap slope, including eventual offset failures."""
     sign(target_sign)
+    require(type(r) in (int,Fraction) and r>=0, "nonnegative exact radius")
+    if budget is not None:
+        require(integer(budget)>0, "positive integer work budget")
     R = int(r)
     spent = 0
     for q in roots(R):
@@ -148,7 +151,7 @@ def rows(r,target_sign=1,budget=None):
                     j,b,k0 = envelope(line,target_sign)
                     require(j==slope*T, "inconsistent slope")
                     if j!=r*T:
-                        k0 = max(k0,1+int(abs(b-r*a)/abs(j-r*T)))
+                        k0 = max(k0,1+abs(b-r*a)//abs(j-r*T))
                     yield dict(roots=list(q),ell=w,swap=swap,sign=s,h=h,
                                a=dec(a),mod=dec(T),slope=ratio(slope),
                                offset=ratio(b-a*slope),k0=dec(k0),
@@ -213,6 +216,8 @@ def mass(classes,budget=None):
 
 def density(r,target_sign=1,budget=None):
     require(type(r) in (int,Fraction) and r>=0, "nonnegative exact radius")
+    if budget is not None:
+        require(integer(budget)>0, "positive integer work budget")
     if budget is not None and r>=169 and int(r)**2>budget:
         raise Incomplete("radius exceeds split enumeration budget")
     r = Fraction(r)

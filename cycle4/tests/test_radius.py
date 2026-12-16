@@ -58,6 +58,14 @@ class Radius(unittest.TestCase):
             count = sum(any(a%b==x for x,b in classes[:i]) for a in U)
             self.assertEqual(mass(classes[:i]),Q(count,len(U)))
 
+    def test_exact_library_inputs(self):
+        self.assertEqual(list(rows(170)),list(rows(Q(170))))
+        for bad in (170.0,True,-1):
+            with self.assertRaises(ValueError):
+                list(rows(bad))
+            with self.assertRaises(ValueError):
+                density(170,budget=bad)
+
     def test_gap_orders(self):
         for gaps in ((1,1,-1,-1),(1,1,1,-3),(1,-1,3,-3),(1,169,-49,-121)):
             for a,b,c,d in permutations(gaps):
