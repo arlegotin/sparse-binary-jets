@@ -1,9 +1,12 @@
 """Replay plan. Timings are kept apart from deterministic records."""
 import platform
+import shlex
 from pathlib import Path
 import resource
 import sys
 import time
+from .experiments import certificates, families, lengths
+from .lift import audits
 from .records import digest, prime_targets, sweep, write
 
 
@@ -46,7 +49,30 @@ def searches(out, research, workers, resume, timings):
 
 
 def run(args):
+    if not 1 <= args.workers <= 4:
+        raise ValueError("use 1 to 4 workers")
     out = Path(args.out)
     timings = {}
-    files = searches(out, args.profile == "research", args.workers, args.resume, timings)
-    return dict(seconds=timings, files=[str(p) for p in files])
+    files = []
+    start = time.monotonic()
+    for name, experiment in (("certificates",certificates),("families",families),
+                             ("lifts",audits),("lengths",lengths)):
+        before = time.monotonic()
+        path = out/(name+".json")
+        write(path,experiment())
+        files.append(path)
+        timings[name] = round(time.monotonic()-before,3)
+    files.extend(searches(out, args.profile == "research", args.workers, args.resume, timings))
+    manifest = dict(schema=1, profile=args.profile, seed=20261216, novelty="unresolved",
+                    files={p.name:digest(p) for p in files},
+                    source={p.name:digest(p) for p in Path(__file__).parent.glob("*.py")})
+    write(out/"manifest.json",manifest)
+    usage = [resource.getrusage(which) for which in (resource.RUSAGE_SELF,resource.RUSAGE_CHILDREN)]
+    return dict(seconds=timings, elapsed=round(time.monotonic()-start,3),
+                cpu_seconds=round(sum(u.ru_utime+u.ru_stime for u in usage),3),
+                maxrss=[u.ru_maxrss for u in usage],
+                method="getrusage self and children separately, bytes on macOS, KiB on Linux",
+                system=platform.system(), release=platform.release(), machine=platform.machine(),
+                python=sys.version, command="python3 -m jets "+shlex.join(sys.argv[1:]),
+                workers=args.workers, resume=args.resume,
+                manifest_sha256=digest(out/"manifest.json"))

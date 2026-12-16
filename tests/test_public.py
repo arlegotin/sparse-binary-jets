@@ -1,0 +1,20 @@
+import unittest
+from jets.core import powers
+from jets.solve import solve_target
+
+
+class Public(unittest.TestCase):
+    def test_solve(self):
+        for t in ((0,), (-3,), (0,0,1), (0,0,0,15), (0,0,0,-20477), (0,0,0,0,9),
+                  (0,0,0,0,0,-7), (0,0,0,0,6), (0,27,0,4), (-3,1,7,9)):
+            self.assertEqual(powers(solve_target(t),len(t)),t)
+        self.assertEqual(len(solve_target((0,0,0,20477),8)),8)
+        self.assertEqual(len(solve_target((0,0,1,10))),20)
+        self.assertEqual(solve_target((0,)*13+(5,))["status"],"incomplete")
+        self.assertEqual(solve_target((0,0,0,0),16*10**10)["status"],"incomplete")
+        self.assertRaises(ValueError, solve_target, ())
+
+    def test_length(self):
+        for r in (1,2,3):
+            t = (0,)*r+(-1001,)
+            self.assertEqual(powers(solve_target(t,objective="length"),r+1),t)

@@ -49,7 +49,7 @@ def chebyshev(r, k, d):
     return u
 
 
-def sharp(r, m):
+def sharp(r, m, repair=greedy):
     p = scale_power(r, m)
     d = last_true(lambda x: x**(r+1) <= p) if m else -1
     s = tuple(k for k in range(d+1) if m*(-1)**((k-r)%2)*chebyshev(r,k,d) > 0)
@@ -60,7 +60,7 @@ def sharp(r, m):
     for j in range(r+1):
         error = target[j]-jet(s, j+1)[j]
         if error:
-            block = greedy(j, error)
+            block = repair(j, error)
             s = append(s, block, 0, end)
             length = s[-1]-end
             end = s[-1]
@@ -93,3 +93,33 @@ def linear_optimum(m):
     q, rem = divmod((abs(m)-h*(1 if m > 0 else -1))//2, h)
     high = tuple(2*(i+q+(i >= h-rem))+int(m > 0) for i in range(h))
     return checked(low+high, (0,m))
+
+
+def compact(j, m):
+    """Smaller repair blocks with signed overshoot allowed, orders 0 to 3."""
+    if not j:
+        return constants(m)
+    if j == 1:
+        return linear_optimum(m)
+    if j not in (2,3):
+        raise ValueError("compact repairs support orders through three")
+
+    def steps(n):
+        return (2*n-1, 4*n-1, 8*n-3)[:j]
+
+    def amount(n):
+        a,b,*tail = steps(n)
+        return a*b*n*(tail[0] if tail else 1)
+
+    s = ()
+    left = m
+    while abs(left) >= amount(1):
+        n = last_true(lambda x: amount(x) <= abs(left))
+        if amount(n+1)-abs(left) < abs(left)-amount(n):
+            n += 1
+        block = [t+2*i for t in product(steps(n)) for i in range(n)]
+        s = append(s, block, left < 0)
+        left -= amount(n)*(1 if left>0 else -1)
+    if left:
+        s = append(s, pure(j, left))
+    return checked(s, (0,)*j+(m,))
