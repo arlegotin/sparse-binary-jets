@@ -134,7 +134,7 @@ these repairs at j≥2.
 
 The 349 rows in results/lengths.json include zero in each order,
 both signs near powers and greedy transitions, and exact optima
-from L5 or the prefix oracle through degree 14 where available.
+from L5, the prefix oracle through degree 14 and L7 where available.
 Of 346 nonzero cases compact repairs strictly reduce degree in
 46/106, 75/116 and 98/124 cases by order. Some small cases have
 large ratios. For the largest positive samples the results are
@@ -147,3 +147,31 @@ large ratios. For the largest positive samples the results are
 
 Even the largest cubic sample remains far from the asymptotic
 constant. These measurements do not estimate the error exponent.
+
+## L7. Exact unrestricted cubic degrees
+
+All targets $(0,0,0,m)$ for $|m|\le1068$ have a minimum degree at
+most 36. Neither sign of 1069 occurs through 36. This is a finite
+theorem independent of the asymptotic argument. D1 forces a multiple
+of eight ones. In 37 slots the only nonempty choices are 8,16,24,32.
+For each W, enumerate all W/2-element subsets of the 19 evens and
+18 odds. Group even subsets by sum and sum of squares. For every
+odd subset with the same two sums, use one sixth of the odd-minus-even
+cube difference. This is exhaustive by F1's initial moment argument,
+which holds at every weight. Include the empty word and minimize by
+(degree,weight,sorted support). Any improvement would still fit in
+the 37 slots. No translation normalization is needed.
+
+This gives 3,043 distinct signed coefficients, including zero.
+The [contiguous table](../results/short.csv) gives a shortest word
+for all 2,137 entries from −1068 to 1068. The standalone verifier
+replays the enumeration with signed binomial coordinates and
+complement subsets for high weights. The two methods agree on
+degree and minimum weight at that degree. In this interval every
+even nonzero target attains both minima together at weight 16.
+The cubic unit with positive sign has shortest support
+
+    0 1 4 5 7 10 11 12 13 14 16 17 18 19 20 21 22 23 24 25 27 28 29 30
+
+The sparse alternative has eight terms and degree 270. Thus the
+cost difference is exact for this same fixed target.

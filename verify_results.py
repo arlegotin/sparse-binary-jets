@@ -132,6 +132,46 @@ def search(record):
     return found
 
 
+def unrestricted(csv, metadata):
+    """Independently replay degree 36 in binomial coordinates.
+
+    Group all signed lower coordinates. For the upper weights enumerate
+    omitted positions and subtract from the full parity list.
+    """
+    def subsets(parity, h):
+        full = tuple(range(parity,37,2))
+        if h <= len(full)//2:
+            yield from combinations(full,h)
+        else:
+            for omitted in combinations(full,len(full)-h):
+                yield tuple(sorted(set(full).difference(omitted)))
+
+    costs = {0:(-1,0)}
+    for h in (4,8,12,16):
+        by_key = {}
+        for odd in subsets(1,h):
+            _,a,b,c = evaluate(odd,4)
+            by_key.setdefault((-a,-b),[]).append((c,odd[-1]))
+        for even in subsets(0,h):
+            _,a,b,c = evaluate(even,4)
+            for q,d in by_key.get((a,b),()):
+                m = c+q
+                costs[m] = min((max(d,even[-1]),2*h),costs.get(m,(37,0)))
+    require(metadata["degree_cap"]=="36" and metadata["distinct_targets"]==len(costs),
+            "free-weight coverage")
+    gap = number(metadata["first_missing_magnitude"])
+    require(gap==1069 and -gap not in costs and gap not in costs, "first gap")
+    lines = csv.splitlines()
+    require(len(lines)==2*gap and lines[0]=="m,degree,weight,support", "CSV schema")
+    for i,line in enumerate(lines[1:],1-gap):
+        m,d,w,positions = line.split(",")
+        s = list(map(number,positions.split()))
+        require(number(m)==i and sorted(set(s))==s and min(s,default=0)>=0, "CSV support")
+        require((number(d),number(w))==costs[i]==(max(s,default=-1),len(s)), "CSV minimum")
+        require(evaluate(s,4)==[0,0,0,i], "CSV jet")
+    return len(lines)-1
+
+
 def verify(path):
     manifest = json.loads(path.read_text())
     if "support" in manifest:
@@ -144,7 +184,8 @@ def verify(path):
         require(Path(name).name==name, "relative paths")
         raw = (path.parent/name).read_bytes()
         require(sha256(raw).hexdigest()==digest, name)
-        data[name] = json.loads(raw)
+        data[name] = raw.decode() if name=="short.csv" else json.loads(raw)
+    free = unrestricted(data["short.csv"],data["short.json"])
     count = small(data["certificates.json"])
     affine(data["families.json"])
     seen = {}
@@ -171,7 +212,8 @@ def verify(path):
             remaining -= set(seen[name])
         require(not remaining, "unresolved targets in table")
     print(f"PASS | {count} witness records | obstruction, gaps, progressions and counters")
-    print("Repeat the search profile for exclusions and minimum degrees.")
+    print(f"PASS | {free} unrestricted cubic minima independently replayed")
+    print("Repeat the search profile for weight-eight exclusions and minimum degrees.")
 
 
 if __name__=="__main__":

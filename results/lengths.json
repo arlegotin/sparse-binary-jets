@@ -15303,7 +15303,7 @@
       "weight": 16
     },
     "m": "-730",
-    "optimum": null,
+    "optimum": "30",
     "r": 3,
     "sharp": {
       "degree": "545",
@@ -15375,7 +15375,7 @@
       "weight": 8
     },
     "m": "-729",
-    "optimum": null,
+    "optimum": "34",
     "r": 3,
     "sharp": {
       "degree": "555",
@@ -15447,7 +15447,7 @@
       "weight": 16
     },
     "m": "-728",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "555",
@@ -15519,7 +15519,7 @@
       "weight": 16
     },
     "m": "-626",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "509",
@@ -15591,7 +15591,7 @@
       "weight": 24
     },
     "m": "-625",
-    "optimum": null,
+    "optimum": "34",
     "r": 3,
     "sharp": {
       "degree": "509",
@@ -15663,7 +15663,7 @@
       "weight": 16
     },
     "m": "-624",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "519",
@@ -15735,7 +15735,7 @@
       "weight": 24
     },
     "m": "-257",
-    "optimum": null,
+    "optimum": "34",
     "r": 3,
     "sharp": {
       "degree": "358",
@@ -15807,7 +15807,7 @@
       "weight": 16
     },
     "m": "-256",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "364",
@@ -15879,7 +15879,7 @@
       "weight": 24
     },
     "m": "-255",
-    "optimum": null,
+    "optimum": "26",
     "r": 3,
     "sharp": {
       "degree": "364",
@@ -15951,7 +15951,7 @@
       "weight": 16
     },
     "m": "-82",
-    "optimum": null,
+    "optimum": "26",
     "r": 3,
     "sharp": {
       "degree": "224",
@@ -16023,7 +16023,7 @@
       "weight": 24
     },
     "m": "-81",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "224",
@@ -16095,7 +16095,7 @@
       "weight": 16
     },
     "m": "-80",
-    "optimum": null,
+    "optimum": "26",
     "r": 3,
     "sharp": {
       "degree": "214",
@@ -16167,7 +16167,7 @@
       "weight": 24
     },
     "m": "-33",
-    "optimum": null,
+    "optimum": "16",
     "r": 3,
     "sharp": {
       "degree": "85",
@@ -16239,7 +16239,7 @@
       "weight": 16
     },
     "m": "-32",
-    "optimum": null,
+    "optimum": "30",
     "r": 3,
     "sharp": {
       "degree": "85",
@@ -16311,7 +16311,7 @@
       "weight": 24
     },
     "m": "-31",
-    "optimum": null,
+    "optimum": "34",
     "r": 3,
     "sharp": {
       "degree": "79",
@@ -16383,7 +16383,7 @@
       "weight": 24
     },
     "m": "-17",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "183",
@@ -16455,7 +16455,7 @@
       "weight": 16
     },
     "m": "-16",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "183",
@@ -16599,7 +16599,7 @@
       "weight": 24
     },
     "m": "-13",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "84",
@@ -16671,7 +16671,7 @@
       "weight": 24
     },
     "m": "-11",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "74",
@@ -16743,7 +16743,7 @@
       "weight": 24
     },
     "m": "-9",
-    "optimum": null,
+    "optimum": "31",
     "r": 3,
     "sharp": {
       "degree": "80",
@@ -16815,7 +16815,7 @@
       "weight": 16
     },
     "m": "-8",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "196",
@@ -16887,7 +16887,7 @@
       "weight": 24
     },
     "m": "-7",
-    "optimum": null,
+    "optimum": "31",
     "r": 3,
     "sharp": {
       "degree": "202",
@@ -16959,7 +16959,7 @@
       "weight": 24
     },
     "m": "-5",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "108",
@@ -17031,7 +17031,7 @@
       "weight": 16
     },
     "m": "-4",
-    "optimum": null,
+    "optimum": "30",
     "r": 3,
     "sharp": {
       "degree": "114",
@@ -17103,7 +17103,7 @@
       "weight": 24
     },
     "m": "-3",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "315",
@@ -17175,7 +17175,7 @@
       "weight": 16
     },
     "m": "-2",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "325",
@@ -17247,7 +17247,7 @@
       "weight": 8
     },
     "m": "-1",
-    "optimum": null,
+    "optimum": "30",
     "r": 3,
     "sharp": {
       "degree": "53",
@@ -17391,7 +17391,7 @@
       "weight": 8
     },
     "m": "1",
-    "optimum": null,
+    "optimum": "30",
     "r": 3,
     "sharp": {
       "degree": "121",
@@ -17463,7 +17463,7 @@
       "weight": 16
     },
     "m": "2",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "225",
@@ -17535,7 +17535,7 @@
       "weight": 24
     },
     "m": "3",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "225",
@@ -17607,7 +17607,7 @@
       "weight": 16
     },
     "m": "4",
-    "optimum": null,
+    "optimum": "30",
     "r": 3,
     "sharp": {
       "degree": "321",
@@ -17679,7 +17679,7 @@
       "weight": 24
     },
     "m": "5",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "305",
@@ -17751,7 +17751,7 @@
       "weight": 24
     },
     "m": "7",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "291",
@@ -17823,7 +17823,7 @@
       "weight": 16
     },
     "m": "8",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "291",
@@ -17895,7 +17895,7 @@
       "weight": 24
     },
     "m": "9",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "221",
@@ -17967,7 +17967,7 @@
       "weight": 24
     },
     "m": "11",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "215",
@@ -18039,7 +18039,7 @@
       "weight": 24
     },
     "m": "13",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "225",
@@ -18183,7 +18183,7 @@
       "weight": 16
     },
     "m": "16",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "481",
@@ -18255,7 +18255,7 @@
       "weight": 24
     },
     "m": "17",
-    "optimum": null,
+    "optimum": "32",
     "r": 3,
     "sharp": {
       "degree": "475",
@@ -18327,7 +18327,7 @@
       "weight": 24
     },
     "m": "31",
-    "optimum": null,
+    "optimum": "34",
     "r": 3,
     "sharp": {
       "degree": "205",
@@ -18399,7 +18399,7 @@
       "weight": 16
     },
     "m": "32",
-    "optimum": null,
+    "optimum": "30",
     "r": 3,
     "sharp": {
       "degree": "189",
@@ -18471,7 +18471,7 @@
       "weight": 24
     },
     "m": "33",
-    "optimum": null,
+    "optimum": "15",
     "r": 3,
     "sharp": {
       "degree": "199",
@@ -18543,7 +18543,7 @@
       "weight": 16
     },
     "m": "80",
-    "optimum": null,
+    "optimum": "25",
     "r": 3,
     "sharp": {
       "degree": "371",
@@ -18615,7 +18615,7 @@
       "weight": 24
     },
     "m": "81",
-    "optimum": null,
+    "optimum": "28",
     "r": 3,
     "sharp": {
       "degree": "381",
@@ -18687,7 +18687,7 @@
       "weight": 16
     },
     "m": "82",
-    "optimum": null,
+    "optimum": "26",
     "r": 3,
     "sharp": {
       "degree": "381",
@@ -18759,7 +18759,7 @@
       "weight": 24
     },
     "m": "255",
-    "optimum": null,
+    "optimum": "25",
     "r": 3,
     "sharp": {
       "degree": "641",
@@ -18831,7 +18831,7 @@
       "weight": 16
     },
     "m": "256",
-    "optimum": null,
+    "optimum": "31",
     "r": 3,
     "sharp": {
       "degree": "651",
@@ -18903,7 +18903,7 @@
       "weight": 24
     },
     "m": "257",
-    "optimum": null,
+    "optimum": "33",
     "r": 3,
     "sharp": {
       "degree": "635",
@@ -18975,7 +18975,7 @@
       "weight": 16
     },
     "m": "624",
-    "optimum": null,
+    "optimum": "27",
     "r": 3,
     "sharp": {
       "degree": "541",
@@ -19047,7 +19047,7 @@
       "weight": 24
     },
     "m": "625",
-    "optimum": null,
+    "optimum": "33",
     "r": 3,
     "sharp": {
       "degree": "525",
@@ -19119,7 +19119,7 @@
       "weight": 16
     },
     "m": "626",
-    "optimum": null,
+    "optimum": "31",
     "r": 3,
     "sharp": {
       "degree": "535",
@@ -19191,7 +19191,7 @@
       "weight": 16
     },
     "m": "728",
-    "optimum": null,
+    "optimum": "31",
     "r": 3,
     "sharp": {
       "degree": "421",
@@ -19263,7 +19263,7 @@
       "weight": 8
     },
     "m": "729",
-    "optimum": null,
+    "optimum": "33",
     "r": 3,
     "sharp": {
       "degree": "431",
@@ -19335,7 +19335,7 @@
       "weight": 16
     },
     "m": "730",
-    "optimum": null,
+    "optimum": "29",
     "r": 3,
     "sharp": {
       "degree": "431",

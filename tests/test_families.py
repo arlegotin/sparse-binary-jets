@@ -32,3 +32,21 @@ class Families(unittest.TestCase):
         self.assertEqual(3103**2 % 10342, 207)
         for m in (34129**2,20477,-20477,4003,121739,19325-88):
             self.assertEqual(powers(lookup(m)), (0,0,0,m))
+
+    def test_midpoint_form(self):
+        from jets.search import triples
+        # Recover independently ordered triples from actual quartets.
+        for m,s in triples(45).best.items():
+            quartets = [[k for k in s if k%2==parity] for parity in (0,1)]
+            center = sum(quartets[0])//2
+            x,y = [[q[0]+k-center for k in q[1:]] for q in quartets]
+            h = [(v-u)//2 for u,v in zip(x,y)]
+            z = [(u+v)//2 for u,v in zip(x,y)]
+            self.assertEqual(sum(a*b for a,b in zip(h,z)),0)
+            i = next(i for i,v in enumerate(h) if v)
+            h[2],h[i] = h[i],h[2]
+            z[2],z[i] = z[i],z[2]
+            a,b,c = h
+            u,v,w = z
+            self.assertEqual(divmod(-a*u-b*v,c),(w,0))
+            self.assertEqual(c*(m-a*b*c), -a*b*(u*u+v*v)+(c*c-a*a-b*b)*u*v)

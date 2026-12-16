@@ -53,3 +53,18 @@ class Transfer(unittest.TestCase):
                 s = odd(r,m)
                 self.assertEqual(len(s), 2**r)
                 self.assertEqual(jet(s,r+1), (0,)*r+(m,))
+
+
+class Unrestricted(unittest.TestCase):
+    def test_equal_costs_and_unit_boundary(self):
+        from jets.short import oracle
+        best,_ = oracle()
+        self.assertEqual(len(best),3043)
+        self.assertTrue(all(i in best for i in range(-1068,1069)))
+        for sign in (-1,1):
+            self.assertEqual(best[sign][:2],(30,24))
+            self.assertEqual(best[2*sign][:2],(28,16))
+            self.assertNotIn(1069*sign,best)
+        for m,(d,w,s) in best.items():
+            self.assertEqual((max(s,default=-1),len(s)),(d,w))
+            self.assertEqual(powers(s), (0,0,0,m))

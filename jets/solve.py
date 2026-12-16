@@ -8,6 +8,7 @@ from .families import lookup
 from .length import compact, linear_optimum, scale_power, sharp
 from .lift import odd
 from .records import read
+from .short import lookup as short_lookup
 
 
 def cubic(m):
@@ -40,6 +41,10 @@ def solve_target(t, weight=None, objective="weight"):
             raise ValueError("length mode requires a pure target of order 1, 2 or 3 without --weight")
         if scale_power(r,m)>100000**(r+1):
             return dict(status="incomplete",warning="grid exceeds 100000, no expanded witness verified")
+        if r==3:
+            exact = short_lookup(m)
+            if exact is not None:
+                return exact
         if r==1:
             return linear_optimum(m)
         return min((sharp(r,m)[0], sharp(r,m,compact)[0], compact(r,m)),

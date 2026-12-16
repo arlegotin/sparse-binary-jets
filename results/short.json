@@ -1,0 +1,55 @@
+{
+  "degree_cap": "36",
+  "distinct_targets": 3043,
+  "engine": "all parity subsets",
+  "expected": [
+    0
+  ],
+  "finished": [
+    0
+  ],
+  "first_missing_magnitude": "1069",
+  "missing_signs": [
+    "-1069",
+    "1069"
+  ],
+  "n": 4,
+  "novelty": "not_checked",
+  "replay": "python3 -m jets audit --profile core",
+  "schema": 1,
+  "sign": "both signs, no translation",
+  "stats": {
+    "16": {
+      "even": 75582,
+      "moment_pairs": 382485,
+      "no_bucket": 22144,
+      "odd": 43758
+    },
+    "24": {
+      "even": 50388,
+      "moment_pairs": 108412,
+      "no_bucket": 9436,
+      "odd": 18564
+    },
+    "32": {
+      "even": 969,
+      "moment_pairs": 37,
+      "no_bucket": 123,
+      "odd": 153
+    },
+    "8": {
+      "even": 3876,
+      "moment_pairs": 2554,
+      "no_bucket": 1698,
+      "odd": 3060
+    }
+  },
+  "status": "minimum_degree",
+  "weights": [
+    0,
+    8,
+    16,
+    24,
+    32
+  ]
+}

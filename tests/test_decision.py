@@ -49,7 +49,7 @@ class Decision(unittest.TestCase):
                 t = (t[0] % 19 - 9, *t[1:])
             s = upper(t)
             self.assertLessEqual(len(s), abs(t[0])+24)
-            self.assertEqual((powers if i % 53 == 0 else jet)(s), t)
+            self.assertEqual(powers(s), t)
         for c in (-3, 0, 3):
             s = upper_tail(1, c, 0, 50)
             self.assertGreater(min(s), 50)
@@ -68,7 +68,7 @@ class Decision(unittest.TestCase):
             s = mixed(*t, cutoff=i)
             self.assertGreater(min(s), i)
             self.assertEqual(len(s), 8)
-            self.assertEqual((powers if i % 83 == 0 else jet)(s), (0, *t))
+            self.assertEqual(powers(s), (0, *t))
 
     def test_specified(self):
         for t in box(range(-3,4), repeat=4):

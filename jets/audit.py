@@ -7,6 +7,7 @@ import sys
 import time
 from .experiments import certificates, families, lengths
 from .lift import audits
+from .short import save as save_short
 from .records import digest, prime_targets, sweep, write
 
 
@@ -55,8 +56,13 @@ def run(args):
     timings = {}
     files = []
     start = time.monotonic()
+    out.mkdir(exist_ok=True,parents=True)
+    stats = save_short(out/"short.csv")
+    write(out/"short.json",stats)
+    files.extend([out/"short.csv",out/"short.json"])
+    timings["short"] = round(time.monotonic()-start,3)
     for name, experiment in (("certificates",certificates),("families",families),
-                             ("lifts",audits),("lengths",lengths)):
+                             ("lifts",audits),("lengths",lambda: lengths(out/"short.csv"))):
         before = time.monotonic()
         path = out/(name+".json")
         write(path,experiment())

@@ -5,17 +5,21 @@ counts from zero. All these witnesses are minimum weight by congruence.
 Degree with free weight can be smaller. See [F1–F3](cubic.md) for proof
 of exhaustiveness and [replay details](replay.md) for resource use.
 
-|m|D(+m)|D(−m)|
-|---:|---:|---:|
-|1|270|270|
-|3|154|154|
-|5|182|182|
-|7|114|114|
-|9|60|60|
-|11|84|84|
-|13|360|360|
-|15|9|10|
-|17|582|582|
+The last two columns allow any weight and show (degree, weight)
+at the shortest length. The complete [CSV](../results/short.csv)
+covers −1068 through 1068. See [L7](length.md) for the separate proof.
+
+|m|D(+m)|D(−m)|free +m|free −m|
+|---:|---:|---:|---:|---:|
+|1|270|270|(30, 24)|(30, 24)|
+|3|154|154|(32, 24)|(32, 24)|
+|5|182|182|(32, 24)|(32, 24)|
+|7|114|114|(32, 24)|(31, 24)|
+|9|60|60|(32, 24)|(31, 24)|
+|11|84|84|(32, 24)|(32, 24)|
+|13|360|360|(32, 24)|(32, 24)|
+|15|9|10|(9, 8)|(10, 8)|
+|17|582|582|(32, 24)|(32, 24)|
 
 ## All 53 odd primes through 251 and their squares
 

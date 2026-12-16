@@ -64,7 +64,7 @@ def length_cases(r):
     return sorted(values | {-x for x in values})
 
 
-def lengths():
+def lengths(short_path):
     rows = []
     for r in (1,2,3):
         opt = {}
@@ -73,6 +73,14 @@ def lengths():
                 for z in states:
                     if not any(z[:-1]):
                         opt.setdefault(z[-1], d)
+        if r == 3:
+            with short_path.open() as table:
+                next(table)
+                for line in table:
+                    m,d,_,_ = line.split(",")
+                    if int(m) in opt and opt[int(m)] != int(d):
+                        raise ArithmeticError("prefix minimum mismatch")
+                    opt[int(m)] = int(d)
         for m in length_cases(r):
             if r == 1:
                 opt[m] = max(linear_optimum(m),default=-1)

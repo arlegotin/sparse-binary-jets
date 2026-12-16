@@ -119,7 +119,9 @@ the permitted progression of H with the next congruence by gcd and
 inversion. The search with unscaled slope bound 120 returns 30 primitive
 linear candidates, 11 without any integral collision. F4 is the smallest
 step among those 11 besides the supplied 5102. The other rows are kept
-as data, with their exceptional parameters. This is a restricted search.
+as data, with their exceptional parameters. No row intersects the 49
+positive misses at cap 360 even after allowing either sign. Among rows
+with no exceptions F4 is useful for its small slopes and square class. This is a restricted search.
 In a separate square search we required the three coefficients of
 $(\prod Y-\prod X)/2$ to equal $f^2,2fg,g^2$ with gcd(f,g)=1.
 For odd constants in [−9,9] distinct in absolute value within each
@@ -149,8 +151,8 @@ Since $\sum D_i=\sum D_i L_i=0$, sums and sums of squares agree.
 Expanding cubes about the midpoints gives
 $$m=\sum D_i^3/24+\sum D_iL_i^2/2
 =\frac{n(t^2-1)(b^2-t^2)}4+\frac{b^2x^2-t^2d^2y^2}n=m_0+k.$$
-For the middle equality substitute nz; the last follows by factoring
-the difference of squares. An even translation clears negative positions.
+For the middle equality substitute the expression for nz. Factoring
+the difference of squares gives the last equality. An even translation clears negative positions.
 When k advances by 2btd the increments in x,y,z are vtd,vb,2t(t+1).
 The four increments in L are distinct since $td>b$ and
 $vb>t(t+1)$ for t≥7. Hence at most twelve integer parameters can be
@@ -171,3 +173,67 @@ Thus $t\equiv7\bmod(4\cdot3\cdot5\cdot7\cdot11\cdot17\cdot47)$
 always works. Each such class contains infinitely many primes even
 after removing its finitely many potential collisions. No covering
 of all prime classes is claimed.
+
+## F7. Divisor variation and a limit on fixing the paired differences
+
+In F6 replace u,vk in the expressions for x,y by uL,vK with L,K odd.
+The divisibility proof for z still applies, as does the parity argument.
+The result is $m=m_0+LK$ provided
+$$vK\equiv-uL\bmod b,\qquad vK\equiv uL\bmod td.$$
+If the F6 class was a modulo H=2btd, these conditions including oddness
+say $K=L(a-m_0)\bmod H$. For fixed positive odd L this gives a class
+$m_0+L^2(a-m_0)\bmod LH$ with at most twelve exceptions. For t=7,
+L=29 the answer is **30963 modulo 58058** with no exceptions. The
+eight lines have intercepts and slopes
+
+    -4290 -262 -674  60   -4289 -93 -723 -61
+     2730  112  442   0    2730 112  442   0
+
+No same-parity intercept difference is an integral multiple of its
+slope difference, and $1515^2=30963\bmod58058$. Independently, the
+two classes in F4 and F6 **work simultaneously** for every prime
+$p\equiv42363935\bmod102272038$. This residue is 19237 modulo
+19778 and its square is 207 modulo 10342. The common modulus is a
+multiple of both, and the residue is a unit.
+
+Factoring $m-m_0$ and testing all positive divisors as L gave no hit
+on the 212 signed prime and square inputs with t=7,11,23,31,43.
+Here is a stronger limitation than that finite failure. For all five
+of these t, **any pairing** of that particular pattern of four
+differences fails for both signs of every $m\equiv829\bmod102641$.
+
+Indeed suppose a solution has paired differences
+$(1,b^2,-t^2,-d^2)$ in some order. Its midpoints are half-integral.
+Subtract the fourth one from all of them. The first two resulting
+midpoints have the same parity, and so do the last two, by the
+residues of the four differences modulo four and even starts.
+Thus they are $(z+2x,z,2y,0)$ for integers x,y,z. Equality of squares
+forces $nz=t^2y-x$. Consequently the F6 identity requires
+$$n(\pm m-m_0)=(bx)^2-(td\,y)^2.$$
+For t=7,11,23,31,43 respectively reduce modulo 11,11,7,31,43.
+In every case neither sign matches the right side for any x,y.
+Each modulus divides 102641. Run **python3 factor_probe.py** to
+enumerate all residue pairs and verify the interpolation and CRT tests.
+Reversing all differences is covered by swapping the two quartets and
+shifting one place.
+
+This limitation is genuine. The positions
+0,97,143,294,742,857,1013,1074 give 829 without the restriction.
+Also 652797589 modulo 1061513222 lies in the excluded class and in
+F4's class 207 modulo 10342, with coprime parameters. Infinitely many
+primes are thus covered by F4 while escaping all five fixed patterns.
+This is a modular obstruction **only after fixing differences**, in
+accord with D7. It gives no all-degree exclusion for unrestricted words.
+
+## F8. Alternative conic coordinates
+
+For comparison set X=Z−h, Y=Z+h in F1. Odd triples give integral
+Z,h with opposite coordinate parities. The norm condition becomes
+$Z\cdot h=0$. Expanding both products for $h=(a,b,c)$ gives
+$m=abc+aZ_2Z_3+bZ_1Z_3+cZ_1Z_2$. If h vanishes then m is zero.
+Otherwise permute to put a nonzero component last. Eliminate
+$Z_3=-(aZ_1+bZ_2)/c$ to get
+$$c(m-abc)=-ab(Z_1^2+Z_2^2)+(c^2-a^2-b^2)Z_1Z_2.$$
+Recovery requires exact division, the parity conditions, distinct
+absolute entries and F1 reconstruction. The test suite checks the
+identity and division on representatives from the degree-45 join.
