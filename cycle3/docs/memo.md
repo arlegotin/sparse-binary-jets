@@ -4,7 +4,7 @@
 native search for a short word, exact patterns to understand a
 miss, and the complete degree query when the proposed degree is
 small. Keep the old split solver available because it has a separate
-asymptotic guarantee. No default, branch publication or tag changed.
+asymptotic guarantee. The default dispatcher remains unchanged.
 
 ## What became possible
 

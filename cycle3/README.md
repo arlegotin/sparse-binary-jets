@@ -56,5 +56,5 @@ Start with the [decision memo](docs/memo.md). The [measurement
 tables](docs/measurements.md), [geometric proof](docs/proof.md),
 [family minimizer](docs/minimum.md), [growing-menu estimate](docs/growing.md)
 and [claim and source ledger](docs/ledger.md) separate finite
-evidence from general arguments. This is a local research release.
+evidence from general arguments. The proofs await external review.
 The all-input 22-versus-24 question remains open.

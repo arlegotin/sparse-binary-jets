@@ -1,6 +1,6 @@
 # Claim and source ledger · 16 December 2026
 
-This is a local research release for review. The computations are
+This is a research release for review. The computations are
 independently replayable. Proof here means a mathematical argument
 with stated dependencies, subject to external review. No priority,
 peer review or proof-assistant verification is claimed.
