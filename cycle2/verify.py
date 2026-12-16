@@ -1,5 +1,8 @@
 """Standalone evidence checker. Python -I -O is supported. No project imports."""
+from collections import Counter
+from functools import lru_cache
 from fractions import Fraction
+import gzip
 from itertools import combinations
 from math import gcd,isqrt,lcm,prod
 from hashlib import sha256
@@ -111,6 +114,10 @@ def examples(data):
     require(len(data["rows"])==2,"two targets")
     for j,row in enumerate(data["rows"],1):
         require((number(row["p"]),small(row["j"]))==(p,j),"wrong exponent")
+        require(row["method"]=="explicit" and canonical(row["budget"])==canonical({"pairs":1}),
+                "example metadata")
+        require((number(row["L"]),number(row["K"]),small(row["sigma"]))==
+                [(53,9011,1),(31,-11612249119,-1)][j-1],"example factors")
         check_split(row,p**j)
         f = row["family"]
         require(f["L"]==row["L"] and f["t"]==row["t"] and not family(f),"exceptions")
@@ -119,8 +126,14 @@ def examples(data):
     g = gcd(H,102272038)
     require(H==number(data["modulus"])==3289286 and gcd(H,p)==1,"joint class")
     require(g==number(data["old_gcd"]) and (p-42363935)%g!=0,"overlap")
+    classes = [n for n in range(69453,H,106106) if (-n*n)%62062==45737]
+    require(classes==[599983,1342725],"other square root")
+    for n in classes:
+        require(gcd(n,H)==1 and (n-42363935)%g and (n+42363935)%g,"additional class")
     require(family(data["collision"])=={60},"collision regression")
     check_split(data["nonunit"],5927)
+    require(gcd(number(data["nonunit"]["L"]),number(data["nonunit"]["H"]))==7,
+            "nonunit witness")
 
 
 def symbol(a,p):
@@ -146,7 +159,7 @@ def frac(data):
 
 
 def templates(data):
-    require(data["status"]=="local_eligibility" and len(data["rows"])==80,"size")
+    require(small(data["schema"])==1 and data["status"]=="local_eligibility" and len(data["rows"])==80,"size")
     # Trial-divide by a separate Eratosthenes list through sqrt(max b).
     limit = 17000
     candidates = set(range(2,limit+1))
@@ -205,9 +218,6 @@ def templates(data):
 
 
 # Below this line, independently replay every split search and cross-check controls.
-from functools import lru_cache
-from collections import Counter
-import gzip
 
 PANELS = {"frozen":(2,100000,1),"holdout":(100000,500000,1),
           "large":(1000000,10000000,100)}
@@ -426,7 +436,7 @@ def summaries(rows):
             traces = [r[j][1][i] for r in rows]
             result = dict(zip(COLUMNS,map(sum,zip(*traces))))
             result["max_trials"] = max(t[4] for t in traces)
-            result["nonunit_only"] = sum(t[8]>0==t[9] for t in traces)
+            result["nonunit_only"] = sum(t[8]>0 and t[9]==0 for t in traces)
             work[mode].append(result)
         for mode in methods:
             sizes = {}

@@ -107,6 +107,19 @@ because the gcd of periods is 682 and the new minus old residue is
 364 modulo 682. The fixed-modulus prime theorem gives infinitely
 many primes in the added class.
 
+**Expansion after the initial audit.** These same two L values
+give four disjoint reduced classes of positive inputs modulo 3289286,
+with residues $\pm599983,\pm1342725$. To see this, write
+$p=69453+106106i$ and solve $-p^2=45737\bmod62062$ for $0\le i<31$.
+The only solutions are 5 and 12. Negating these residues exchanges
+the first sign and preserves the square. With residues ordered as
+599983, 1342725, −599983, −1342725, the differences from the old F7
+residue modulo 682 are 364, 408, 36, 674. The sums are 646, 8, 318,
+274. Thus even allowing the opposite F7 sign leaves the classes
+disjoint. These are all the classes for this choice of factors and
+negative raw square sign with either first sign. This is a calculation
+of coverage for these progressions alone.
+
 ## 2. Fixed-template lemma (C2.2)
 
 Fix t, $j\in\{1,2\}$, a reduced class r modulo H and a unit λ
