@@ -21,9 +21,9 @@ def word(m,s,method,degree,h=None,sig=None):
                 sharp_both=eight and sharp(s,m),pattern=h,sigma=sig)
 
 
-def pattern(m,height=40,exhaustive=False,selected=None,degree=None):
+def pattern(m,height=40,exhaustive=False,selected=None,degree=None,minimize=False):
     odd(m)
-    if type(exhaustive) is not bool or not 1<=integer(height)<=256:
+    if type(exhaustive) is not bool or type(minimize) is not bool or not 1<=integer(height)<=256:
         raise ValueError("invalid pattern settings")
     if selected is not None:
         selected=tuple(tuple(h) for h in selected)
@@ -35,15 +35,18 @@ def pattern(m,height=40,exhaustive=False,selected=None,degree=None):
         raise ValueError("negative degree")
     family=dict(definition="primitive-positive-strict-triangle-gap-nonsquare-v1",
                 height=height,selected=selected,signs=[1,-1])
-    scope=dict(family=family,fingerprint=digest(encode(family)),filters=not exhaustive)
+    scope=dict(family=family,fingerprint=digest(encode(family)),filters=not exhaustive,
+               objective="minimum_in_family" if minimize else "existence")
+    from .minimum import minimize as optimize
     try:
-        hit,counts=solve(m,height,not exhaustive,selected)
+        hit,counts=(optimize if minimize else solve)(m,height,not exhaustive,selected)
     except Limit as e:
         return dict(m=decimal(m),scope=scope,status="budget_exhausted",why=str(e))
     if hit is None:
         return dict(m=decimal(m),scope=scope,status="no_in_family",work=dict(counts))
     s,h,sig=hit
-    return dict(word(m,s,"orbit",degree,h,sig),scope=scope,work=dict(counts))
+    return dict(word(m,s,"orbit-minimum" if minimize else "orbit",degree,h,sig),
+                scope=scope,work=dict(counts))
 
 
 def native(m,H,scale,degree,best):
@@ -95,7 +98,7 @@ def witness(m,mode="combined",*,height=None,scale=None,degree=None,best=False,
             _,s,h,sig=result
             candidates.append(word(m,s,"reference",limit,h,sig))
     if mode=="combined":
-        exact=pattern(m,orbit_height,degree=limit)
+        exact=pattern(m,orbit_height,degree=limit,minimize=True)
         work["orbit"]={k:exact[k] for k in ("status","work","scope","why") if k in exact}
         if exact["status"]=="witness":
             candidates.append({k:v for k,v in exact.items() if k not in ("scope","work")})

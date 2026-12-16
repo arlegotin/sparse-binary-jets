@@ -22,9 +22,12 @@ def need(ok,message):
 
 def dec(v):
     need(type(v) is str and v and v.isascii(),"decimal string")
-    n = int(v)
-    need(str(n)==v,"noncanonical number")
-    return n
+    digits=v[1:] if v.startswith("-") else v
+    need(digits.isdecimal() and (v=="0" or digits[0]!="0"),"noncanonical number")
+    if len(digits)<600:
+        return int(v)
+    from decimal import Decimal
+    return int(Decimal(v))
 
 
 def encoded(data):
@@ -152,7 +155,12 @@ def prime_roots(d,q):
 def all_middle(D,t):
     mod=4*abs(t)
     pieces=[]
-    for q,e in trial(mod).items():
+    # Factor the odd part only. In the largest panel 4|t| can exceed
+    # the square of our sieve range, whereas its odd part cannot.
+    two=mod&-mod
+    factors={2:two.bit_length()-1,**trial(mod//two)}
+    need(prod(p**e for p,e in factors.items())==mod,"root modulus")
+    for q,e in factors.items():
         local=prime_roots(D,q)
         power=q
         for _ in range(1,e):
@@ -232,13 +240,12 @@ def complete_cycle(f,D):
         path.append(other)
 
 
-def verify_negative(proof):
-    m=468253**2
-    need(dec(proof["m"])==m and proof["height"]==39 and proof["signs"]==[1,-1],
+def verify_negative(proof,m=468253**2,H=39):
+    need(dec(proof["m"])==m and proof["height"]==H and proof["signs"]==[1,-1],
          "exclusion scope")
-    hs=[(a,b,c) for c in range(1,40) for b in range(1,c) for a in range(1,b+1)
-        if admissible((a,b,c),39,True)]
-    need(len(hs)==803 and len(proof["patterns"])==len(hs),"family coverage")
+    hs=[(a,b,c) for c in range(1,H+1) for b in range(1,c) for a in range(1,b+1)
+        if admissible((a,b,c),H,True)]
+    need(len(proof["patterns"])==len(hs),"family coverage")
     counts=Counter()
     for h,row in zip(hs,proof["patterns"],strict=True):
         label,f,period,pos,neg=row
@@ -594,13 +601,160 @@ def intervals(folder,tmp,full,binomial):
             print("Taylor pass complete",flush=True)
 
 
+
+def unit_minimal(D,r,s):
+    """Audit the proposed unit by rational Euclidean division alone."""
+    need(D>16 and r>0 and s>0 and r*r-D*s*s==4,"Pell identity")
+    a,b=r,s
+    p,q,P,Q=0,1,1,0
+    while b:
+        k,rem=divmod(a,b)
+        p,P=P,p+k*P
+        q,Q=Q,q+k*Q
+        for scale in (1,2):
+            need(not (scale*Q<s and scale**2*(P*P-D*Q*Q)==4),"smaller unit")
+        a,b=b,rem
+
+
+def layer40(m):
+    """Return all proper classes newly attained in the 40th layer."""
+    classes={}
+    count=0
+    for b in range(1,40):
+        for a in range(1,b+1):
+            h=a,b,40
+            if not admissible(h,40,True):
+                continue
+            count+=1
+            D=disc(h)
+            path=complete_cycle(initial(h),D)
+            for sign in (1,-1):
+                n=sign*m-prod(h)
+                fac=trial(abs(n))
+                for powers in product(*(range(1+e//2) for e in fac.values())):
+                    g=prod(q**e for q,e in zip(fac,powers))
+                    t=n//g**2
+                    for beta in all_middle(D,t):
+                        G=t,beta,(beta*beta-D)//(4*t)
+                        if gcd(*G)==1 and start_form(G,D) in path:
+                            classes[h,sign,g,beta]=G
+    need(count==66,"height 40 pattern count")
+    return classes
+
+
+def central_word(h,x,y,sig):
+    # The original oriented kernel for (9,30,40) has columns
+    # (10,-3,0) and (0,4,-3).
+    need(h==(9,30,40),"unexpected extra pattern")
+    z=10*x,-3*x+4*y,-3*y
+    def group(sign):
+        X=[zi+sign*hi for zi,hi in zip(z,h)]
+        return [sum(X)]+[2*i-sum(X) for i in X]
+    e,o=group(-sig),group(sig)
+    start=-min(e+o)
+    while (start+e[0])%4:
+        start+=1
+    return sorted((i+start)//2 for i in e+o)
+
+
+def verify_minimum(cert):
+    # Assumes verify_negative has already settled all heights below 40.
+    m=468253**2
+    need(dec(cert["m"])==m and cert["height"]==40,"minimum scope")
+    classes=layer40(m)
+    need(len(classes)==2,"number of surviving classes")
+    bounds={}
+    for target in (m,-m):
+        item=cert["best"][str(target)]
+        word=list(map(dec,item["support"]))
+        d=check(word,target,(*item["h"],item["sigma"]))
+        need(dec(item["degree"])==d,"minimum degree")
+        bounds[target]=d
+    minima={m:[],-m:[]}
+    for row in cert["orbits"]:
+        h=tuple(row["h"])
+        g,sig=row["g"],row["sigma"]
+        key=h,sig,g,dec(row["beta"])
+        need(key in classes,"missing or duplicate class")
+        G=classes.pop(key)
+        A,B,C=initial(h)
+        d=disc(h)
+        r,s=map(dec,row["unit"])
+        unit_minimal(d,r,s)
+        a,b,c,e=map(dec,row["matrix"])
+        need(a*e-b*c==1 and (A*a*a+B*a*c+C*c*c,
+             2*A*a*b+B*(a*e+b*c)+2*C*c*e,A*b*b+B*b*e+C*e*e)==G,"equivalence certificate")
+        x,y=g*a,g*c
+        def size(x,y):
+            return 100*x*x+(4*y-3*x)**2+9*y*y
+        for v in (s,-s):
+            u=((r-B*v)*x-2*C*v*y)//2
+            w=(2*A*v*x+(r+B*v)*y)//2
+            need(size(u,w)>max(size(x,y),3*max(bounds.values())**2),"unproved tail")
+        for orientation in (1,-1):
+            for sign in (1,-1):
+                word=central_word(h,orientation*x,orientation*y,sign*sig)
+                check(word,m*sign)
+                minima[m*sign].append((word[-1],word))
+    need(not classes,"uncovered orbit")
+    for target in minima:
+        need(min(minima[target])==(bounds[target],list(map(dec,cert["best"][str(target)]["support"]))),
+             "minimum or tie rule")
+    return bounds[m]
+
+
 PANELS=("retrospective","prefix","prospective")
-SEARCHES=(*PANELS,"short","ablation","orbit")
+SEARCHES=(*PANELS,"short","ablation","orbit","orbit-prefix","orbit-prospective")
 JOBS=(*SEARCHES,"lower","interval-10000000-sharp","interval-100000000-sharp")
 
 
+def verify_comparison(folder):
+    summary=read(folder/"comparison.json")
+    for name in PANELS:
+        file="orbit" if name=="retrospective" else "orbit-"+name
+        report=read(folder/(file+".json"))
+        primary={}
+        other={}
+        heights={}
+        if name!="retrospective":
+            code={n:sha((ROOT/n).read_bytes()) for n in
+                  ("orbit.py","orbit_run.py","model.py","plan.py","extensions.py")}
+            ps=population(name)
+            need(report["expected"]==report["completed"]==(len(ps)+999)//1000,"extension jobs")
+            need(code==report["code"] and
+                 report["key"]==sha(encoded([populations(folder),name,ps,code])),"extension key")
+        pairs=csv_rows(folder,name,read(folder/(name+".json")))
+        for key,row,box in zip(targets(name),csv_rows(folder,file,report),pairs,strict=True):
+            p,j,m,a,b,c,sig,*s=map(dec,row)
+            need(key==(p,j,m) and dec(box[2])==m,"paired ID")
+            if name!="retrospective":
+                need(admissible((a,b,c),40,True),"extra orbit pattern")
+                both(s,m,False,(a,b,c,sig))
+            heights[m]=c
+            primary[m]=list(map(dec,box[8:16]))
+            other[m]=s
+        if name!="retrospective":
+            height=max(heights.values())
+            critical=min(m for m,h in heights.items() if h==height)
+            need(report["height"]==height and dec(report["critical"])==critical,"critical square")
+            verify_negative(decompress(folder/(file+".negative.json.gz")),critical,height-1)
+            print(name,"exact required height",height,"critical",critical,flush=True)
+        for group in (("frozen","holdout","large") if name=="retrospective" else (name,)):
+            for j in (1,2):
+                new={p**j:primary[p**j] for p in population(group)}
+                old={m:other[m] for m in new}
+                metrics=sizes(old)
+                for k in ("degree","reflected"):
+                    metrics[k]=list(map(str,metrics[k]))
+                need(summary[group][j-1]==dict(orbit=metrics,box_vs_orbit=changes(new,old)),
+                     "paired comparison")
+
+
+
 def payloads(folder):
-    names=["plan.json","exclusion.json.gz"]+[s+".json" for s in JOBS]+[s+".csv.gz" for s in SEARCHES]
+    names=["plan.json","exclusion.json.gz","minimum.json","comparison.json",
+           "orbit-prefix.negative.json.gz","orbit-prospective.negative.json.gz"]
+    names+=[s+".json" for s in JOBS]+[s+".csv.gz" for s in SEARCHES]
     for name in names:
         b=(folder/name).read_bytes()
         if name.endswith(".gz"):
@@ -648,11 +802,13 @@ def main():
         print("degree 1309 exhausted, both signs attained at 1310",flush=True)
         verify_negative(decompress(folder/"exclusion.json.gz"))
         print("1606 signed exclusions, height 40 coverage",verify_orbit(folder)["40"],flush=True)
+        print("minimum in H(40)",verify_minimum(read(folder/"minimum.json")),flush=True)
         low=verify_panel(folder,"retrospective")
         verify_panel(folder,"prefix")
         verify_panel(folder,"prospective")
         verify_short(folder)
         verify_ablation(folder,low)
+        verify_comparison(folder)
         intervals(folder,tmp,args.full or args.binomial,args.binomial)
     if not (args.full or args.binomial):
         print("Dense streams checked on projections and fixtures only. Use --full for every ID.")

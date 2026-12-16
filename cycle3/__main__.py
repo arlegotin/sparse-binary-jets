@@ -27,6 +27,7 @@ def cli():
             a.add_argument("--orbit-height",type=parse,default=40)
         else:
             a.set_defaults(height=40)
+            a.add_argument("--minimize",action="store_true",help="least degree within this family")
             a.add_argument("--exhaustive",action="store_true",help="disable all local shortcuts")
             a.add_argument("--only",action="append",dest="selected",
                            type=lambda x:tuple(map(parse,x.split(","))),help="one a,b,c (repeatable)")

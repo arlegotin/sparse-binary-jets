@@ -30,6 +30,9 @@ class Orbits(unittest.TestCase):
                 self.assertEqual(O.roots(d,O.factor(4*t)),expect)
                 self.assertEqual(V.all_middle(d,-t),expect)
         self.assertEqual(O.roots_power(9,3,0),(0,))
+        # The factor four takes this root modulus past the trial sieve limit.
+        t=257568378829969
+        self.assertEqual(V.all_middle(1,t),O.roots(1,O.factor(4*t)))
         for n in (1,2,12,105,729,2**14*3**4,1000000007*1000000009):
             self.assertEqual(prod(p**e for p,e in O.factor(n)),n)
         for t in (-1,1,-144,225,400):
