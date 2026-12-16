@@ -136,3 +136,25 @@ The new larger centers at 3,5,7,9 have 8,22,64,190. The tests force
 each attempted branch to collide using actual odd cross differences,
 check both output signs, all positions and the series up to j=8.
 These finite tests are separate from the all-coefficient proof.
+
+### Additional sparse check
+
+The two-order step also gave 2,048 positions per seed at r=11 and
+a larger center of 570 digits. This optional calculation is outside
+the timed manifest. Check it without converting the long series
+coefficients to decimal.
+
+~~~sh
+python3 - <<'PY'
+from jets.lift import coefficients, double_step, seeds
+p,q = seeds()
+for r in range(3,10,2):
+    (p,x),(q,y) = double_step(p,q,r)
+    a,b = coefficients(p,r+2), coefficients(q,r+2)
+    g = min(y,x-y)
+    assert g**5 >= 3**5*x**4
+    assert all(abs(c) <= (2*x)**i for row in (a,b) for i,c in enumerate(row))
+    assert all(100*abs(3*row[3]-h**3) <= 3*g**3 for row,h in ((a,x),(b,y)))
+    print(r+2, len(p.positions), len(str(x)))
+PY
+~~~

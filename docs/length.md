@@ -147,6 +147,11 @@ large ratios. For the largest positive samples the results are
 
 Even the largest cubic sample remains far from the asymptotic
 constant. These measurements do not estimate the error exponent.
+For the 106, 27 and 56 nonzero cases with known optima at orders
+1, 2 and 3, greedy alone matches the optimum 30, 15 and 0 times
+respectively. The original and compact repaired grids each match
+14, 0 and 0 times. For small inputs the exact tables are often
+much more useful than the asymptotic construction.
 
 ## L7. Exact unrestricted cubic degrees
 
@@ -175,3 +180,27 @@ The cubic unit with positive sign has shortest support
 
 The sparse alternative has eight terms and degree 270. Thus the
 cost difference is exact for this same fixed target.
+
+## L8. Complete cubic weight–degree frontiers for |m| ≤ 251
+
+A pair (W,D) is undominated if no other support has both costs at
+most those values with at least one strict improvement. The
+[frontier CSV](frontiers.csv) contains **661 undominated pairs**
+for the 503 signed targets in this interval, with a support for each.
+One can read off the minimum degree under any weight cap by retaining
+feasible rows and taking the smallest degree.
+
+* Zero has just the empty word. For every even nonzero m here, L7
+  attains weight 16 at the shortest degree. D1 proves this is minimum
+  weight, so one pair suffices.
+* For every odd m here weight eight is attainable. F3 covers the unit,
+  primes and prime squares. For all other composites split |m|=ab
+  with $3\le a<b$. Then $a+b\le3+251/3<87$, since
+  $x+|m|/x$ decreases up to the square root. D7 gives degree at
+  most 88 including the sign shift. The frontier script runs both
+  F2 engines at 88 on the remaining inputs to get exact minima.
+* If L7 already attains weight eight, the frontier has just that pair.
+  Otherwise L7 attains weight 24 and minimum degree, with a strict
+  decrease from the eight-term degree. D1 excludes intermediate weights
+  and all heavier choices are dominated. There are exactly 158 such
+  targets. The two pairs for the positive unit are (8,270) and (24,30).
