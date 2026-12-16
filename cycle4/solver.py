@@ -113,13 +113,11 @@ def search(p,method="reciprocal",target_sign=1):
     require(method in METHODS, "unknown method")
     best = None
     collisions = hits = 0
+    m = p if method=="prime" else p*p
     for t,ell,a,T in grid(B):
-        if method=="reciprocal":
-            z = p*a
-        else:
-            z = p if method=="prime" else p*p
+        left,right = (p*a,1) if method=="reciprocal" else (m,a)
         for s in (1,-1):
-            if (z-s if method=="reciprocal" else s*z-a)%T:
+            if (s*left-right)%T:
                 continue
             row = construct(p,t,ell,s,method,target_sign)
             if row is None:

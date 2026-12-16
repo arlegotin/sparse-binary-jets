@@ -62,6 +62,10 @@ def split(q):
 
 
 def raw(P,p,w,s,swap,h):
+    require(integer(p)>0 and p%2 and integer(w)>0 and w%2 and type(swap) is bool,
+            "positive odd base and divisor, binary orientation")
+    sign(s)
+    sign(h)
     A,B,C,D = P.roots
     L,K = h*p*w,h*exact(s-p*P.N,w)
     if swap:
