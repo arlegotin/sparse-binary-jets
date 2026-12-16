@@ -6,7 +6,8 @@ from pathlib import Path
 from jets.core import decimal
 from .bench import benchmark
 from .certificate import generate
-from .panels import ROOT, SCRATCH, RANGES
+from .degree import degree_search
+from .panels import SCRATCH, RANGES
 from .practical import solve, MODES
 from .split import power_search
 
@@ -16,7 +17,7 @@ def main():
     commands = parser.add_subparsers(dest="command",required=True)
     word = commands.add_parser("witness")
     word.add_argument("--m",required=True,type=decimal)
-    word.add_argument("--mode",choices=MODES+("power",),default="practical")
+    word.add_argument("--mode",choices=MODES+("power","degree"),default="practical")
     cert = commands.add_parser("certificate")
     cert.add_argument("--templates",type=int,default=80)
     cert.add_argument("--out",type=Path,default=SCRATCH/"replay")
@@ -31,7 +32,8 @@ def main():
     elif args.command=="witness":
         if args.m%2!=1:
             parser.error("odd target required")
-        data = power_search(args.m) if args.mode=="power" else solve(args.m,args.mode)
+        extra = {"power":power_search,"degree":degree_search}
+        data = extra[args.mode](args.m) if args.mode in extra else solve(args.m,args.mode)
         print(json.dumps(data,sort_keys=True,indent=2))
     else:
         for name in (RANGES if args.panel=="all" else [args.panel]):
