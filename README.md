@@ -4,6 +4,14 @@ How few distinct powers of −1+ε realize a prescribed list of integer
 Taylor coefficients? How far out must they go? Here ε is a formal variable
 and we keep terms through a chosen order.
 
+**[Cycle 2 · Eight positions for a prime and its square](cycle2/README.md)**
+gives a proof that for almost every prime p, both p and p² have minimum
+weight eight in the pure cubic coordinate. The fraction of exceptional
+primes tends to zero as the input range grows. The
+[measurements](cycle2/docs/measurements.md) show how slowly the practical
+search can progress. On 47,397 prime inputs, adding the new searches
+increased the number solved for both targets from 53 to 54.
+
 **The uniform overhead in dimension four is either 22 or 24.** This is
 the worst-case number of extra ones beyond the absolute value of the
 constant coefficient. The choice depends on whether every odd prime
@@ -30,6 +38,8 @@ project root with Python 3.11+ on macOS or Linux. No third-party packages
 are required.
 
 ~~~sh
+python3 -m cycle2 witness --m 599983 --mode union
+python3 -I -O cycle2/verify.py cycle2/results/manifest.json
 python3 frontiers.py 1
 python3 reference_check.py
 python3 verify_results.py results/manifest.json
@@ -49,6 +59,7 @@ Minimum degree at fixed weight needs a complete search or a proof.
 
 ## Read and reproduce
 
+* [Prime density](cycle2/docs/proof.md), [degree bounds](cycle2/docs/degree.md) and [cycle 2 replay](cycle2/docs/replay.md)
 * [Arithmetic, obstruction and mixed constructors](docs/decision.md)
 * [Cubic coordinates, completeness and infinite families](docs/cubic.md)
 * [Higher-order units and the faster two-order induction](docs/higher.md)

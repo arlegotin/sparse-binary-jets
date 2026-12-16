@@ -3,8 +3,8 @@
 Baseline HEAD 66d2775dbe05fe3f7dd750790b159a336f8a7ef7 on clean main.
 Cycle-1 manifest SHA-256
 641edf07ceecbafd274b43673ab1900927c4c60de07f7ba17aa1c2a036f8989f.
-Use cycle2/ only, with regenerable data under .runs/cycle2/. No
-publication, tag or remote changes. C2.1 through C2.5 entered as
+The research phase ran locally under cycle2/ with regenerable data
+under .runs/cycle2/. C2.1 through C2.5 entered as
 **proposals from the cycle-2 brief**. Priority is unresolved.
 
 |Claim|Dependencies|Opening status|

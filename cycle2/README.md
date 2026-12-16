@@ -1,6 +1,6 @@
 # Eight positions for a prime and its square
 
-**Cycle 2 · Local research release · 16 December 2026**
+**Cycle 2 · Research release v0.2.0 · 16 December 2026**
 
 Choose distinct nonnegative exponents k and add their monomials
 $X^k$. Make the value and first two derivatives zero at −1, with
@@ -20,10 +20,9 @@ $$
 D_8(p)\le p^{1-c},\qquad D_8(p^2)\le p^{2-c}
 $$
 
-on a density-one set. Here $D_8$ fixes weight eight. The stronger
-range above the brief's $c<1/4$ comes from a separate argument in this
-cycle. These are local mathematical results awaiting external review.
-Priority remains unresolved.
+on a density-one set. Here $D_8$ fixes weight eight. A separate
+argument extends the original range $0<c<1/4$. The proofs await
+external review. Historical priority remains unresolved.
 
 **Usefulness today.** Of 47397 prime inputs, adding the split searches
 to the old solver increased paired successes from 53 to 54 and
@@ -66,5 +65,4 @@ miss is inconclusive.
 * [Release manifest](results/manifest.json), [explicit witnesses](results/examples.json), [80 templates and exact fractions](results/templates.json)
 * [Cycle 1 decision](../docs/decision.md) and [construction F6–F8](../docs/cubic.md)
 
-The original dispatcher and manifest remain unchanged. No
-publication, tag or remote update is part of this cycle.
+The original dispatcher and cycle 1 manifest remain unchanged.
