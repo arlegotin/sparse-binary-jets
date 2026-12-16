@@ -18,13 +18,15 @@ def searches(out, research, workers, resume, timings):
     if research:
         jobs.extend([("triples", 360, missing), ("quartets", 360, missing),
                      ("triples", 720, None), ("triples", 1080, None),
-                     ("triples", 1800, None), ("triples", 2700, None)])
+                     ("triples", 1800, None), ("triples", 2700, None),
+                     ("triples", 4050, None)])
     files = []
     for engine, d, coefficients in jobs:
         if coefficients is None and not missing:
             break
         name = f"{engine}-{d}"
-        parts = (1 if engine == "quartets" or d < 360 else 4 if d <= 720 else 12 if d <= 1080 else 32 if d <= 1800 else 96)
+        counts = {360:4, 720:4, 1080:12, 1800:32, 2700:96, 4050:256}
+        parts = 1 if engine == "quartets" else counts.get(d, 1)
         start = time.monotonic()
         record = sweep(engine, d, coefficients or missing, parts, workers,
                        Path(".runs")/"checkpoints"/name, resume)
