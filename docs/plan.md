@@ -17,7 +17,8 @@ embedded script separately. Keep regenerable partitions in .runs/ only.
 5. Check odd lifts, centered Laurent recursion and all-series bounds. Prove
    and test the sharp length prediction. Audit the restricted ring comparison.
 6. Review prior work, test adversarial inputs and interruptions, then replay
-   in a fresh directory with one and multiple workers. Release locally only.
+   in a fresh directory with one and multiple workers. Prepare a local
+   snapshot for the first research release.
 
 Each proof should state its dependencies. Coverage to a finite cap alone
 never decides impossibility at all degrees. Priority remains a separate question.

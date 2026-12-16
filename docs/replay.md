@@ -207,7 +207,8 @@ supplementary probes are separate from audit timings.
    17 miss coexists with its later verified degree-582 word. The
    frontier and unrestricted tables, F4/F6/F7 and H4–H6 add information
    beyond those regression targets. The source review is recorded in
-   [the ledger](literature.md). No paper or public claim has been sent.
+   [the ledger](literature.md). This research release has not undergone
+   external peer review.
 
 ### Corrected issues and limited searches
 

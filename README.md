@@ -1,12 +1,16 @@
 # Sparse binary jets at −1
 
 How few distinct powers of −1+ε realize a prescribed list of integer
-Taylor coefficients? How far out must they go?
+Taylor coefficients? How far out must they go? Here ε is a formal variable
+and we keep terms through a chosen order.
 
-**Dimension four has uniform overhead 22 or 24.** The remaining
-question is whether every odd prime and its square admits eight ones
-for the pure cubic jet. Both signs work for every such prime through
-251. The [exact degree table](docs/degrees.md) and [decision memo](docs/memo.md)
+**The uniform overhead in dimension four is either 22 or 24.** This is
+the worst-case number of extra ones beyond the absolute value of the
+constant coefficient. The choice depends on whether every odd prime
+and its square can each be represented by eight ones in the cubic
+coordinate with the three lower coordinates zero. Both signs work
+for every odd prime through 251 and its square.
+The [exact degree table](docs/degrees.md) and [decision memo](docs/memo.md)
 separate this finite result from the unbounded question.
 
 For the cubic unit the two optimal choices are **8 ones through
@@ -20,7 +24,10 @@ unrestricted minimum degree. Historical priority remains unresolved.
 
 ## Try it locally
 
-Python 3.11+ and the standard library suffice. Run from this directory.
+Download the source archive from the [latest release](https://github.com/arlegotin/sparse-binary-jets/releases/latest)
+and extract it, or clone the repository. Run these commands from the
+project root with Python 3.11+ on macOS or Linux. No third-party packages
+are required.
 
 ~~~sh
 python3 frontiers.py 1
@@ -53,4 +60,4 @@ Minimum degree at fixed weight needs a complete search or a proof.
 The standalone verifier checks positive witnesses and compact certificates.
 To reproduce the larger finite exclusions run
 `python3 -m jets audit --profile research --workers 3` and compare
-`.runs/replay` with `results`. All work stays local.
+`.runs/replay` with `results`. The computations run entirely offline.
