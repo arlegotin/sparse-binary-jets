@@ -341,3 +341,323 @@ def verify_orbit(folder):
     need(coverage==report["coverage"] and len(bits)==94794 and max(bits)==report["max_bits"]
          and sum(b>63 for b in bits)==report["wide"],"height statistics")
     return coverage
+
+
+def evidence(r,m,limit,sharp=False,allow_dense=False):
+    need(len(r)==12,"candidate length")
+    if not any(r):
+        return None
+    h=r[:3]
+    if any(r[:4]):
+        need(admissible(h,limit,False),"inadmissible label")
+        pattern=r[:4]
+    else:
+        need(allow_dense,"missing pattern")
+        pattern=None
+    s=r[4:]
+    both(s,m,sharp,pattern)
+    return s
+
+
+def batch_header(record,n,h,l,types,filters,policy,choice,hits):
+    need(record["status"]=="complete" and record["expected"]==record["completed"]==(n+999)//1000
+         and record["attempts"]==n and record["hits"]==hits
+         and record["args"]==list(map(str,[h,l,types,filters,policy,choice])),"batch contract")
+
+
+def paired(ps,d):
+    a={p for p in ps if p in d}
+    b={p for p in ps if p*p in d}
+    return [len(a),len(b),len(a&b)]
+
+
+def ranks(numbers):
+    a=sorted(numbers)
+    if not a:
+        return []
+    return [a[(len(a)+1)//2-1],a[(len(a)*19+19)//20-1],a[-1]]
+
+
+def sizes(rows):
+    from fractions import Fraction
+    d={m:s[-1] for m,s in rows.items()}
+    ratios=ranks((Fraction(x**3,m),x,m) for m,x in d.items())
+    return dict(count=len(rows),degree=ranks(d.values()),
+                reflected=ranks(d[m]+d[m]%2-s[0] for m,s in rows.items()),
+                degree_bits=ranks(k.bit_length() for k in d.values()),
+                total_bits=ranks(sum(k.bit_length() for k in s) for s in rows.values()),
+                ratio=[[str(x),str(m)] for _,x,m in ratios],
+                over=sum(37*(x+x%2)**3>1310**3*m for m,x in d.items()))
+
+
+def changes(new,old):
+    delta=[new[m][-1]-s[-1] for m,s in old.items() if m in new]
+    return dict(shorter=sum(v<0 for v in delta),longer=sum(v>0 for v in delta),
+                tied=sum(v==0 for v in delta),delta=list(map(str,ranks(delta))),
+                gained=len(new)-len(delta),lost=len(old)-len(delta))
+
+
+def controls(name,ps,primary,low):
+    folder=ROOT.parent/"cycle2/results"
+    old={}
+    pinned={}
+    data=json.loads(gzip.decompress((folder/(name+".json.gz")).read_bytes()))
+    for p,row in zip(ps,data["rows"],strict=True):
+        need(dec(row[0])==p,"legacy ID")
+        for m,side in zip((p,p*p),row[1:],strict=True):
+            for dest,key in ((old,side[-1]),(pinned,"control")):
+                if key:
+                    hit=side[2].get(key)
+                    if hit:
+                        s=list(map(dec,hit["support"]))
+                        check(s,m)
+                        dest[m]=s
+    best=dict(primary)
+    for m in primary:
+        best[m]=min((d[m] for d in (old,low,primary) if m in d),key=lambda s:(s[-1],s))
+    return dict(legacy=paired(ps,old),control=paired(ps,pinned),combined=paired(ps,best),
+                primary_vs_legacy=changes(primary,old),combined_vs_legacy=changes(best,old),
+                combined_vs_control=changes(best,pinned))
+
+
+def verify_panel(folder,name):
+    report=read(folder/(name+".json"))
+    P=100000000 if name=="prospective" else 10000000
+    ps=population(name)
+    need(report["inputs"]==sha(encoded(ps)) and report["P"]==P,"input list")
+    counts=Counter()
+    main={}
+    low={}
+    rescues=[]
+    for key,line in zip(targets(name),csv_rows(folder,name,report),strict=True):
+        p,j,m=map(dec,line[:3])
+        method=line[3]
+        need((p,j,m)==key and ((method=="dense" and m<=P) or
+             (method in ("pass3","pass12") and m>P and j==2)),"ID or method")
+        counts[method]+=1
+        if method=="pass12":
+            rescues.append(p)
+        r=list(map(dec,line[4:]))
+        need(len(r)==24 and (any(r[:4])==(m>P)),"stage fields")
+        main[m]=evidence(r[:12],m,256,True,m<=P)
+        need(main[m] is not None,"missing sharp solution")
+        small=evidence(r[12:],m,64)
+        if small:
+            low[m]=small
+    need(counts==report["stages"] and report["misses"]==[],"panel coverage")
+    B=report["batches"]
+    need(set(B)==({"low","pass3","pass12"} if rescues else {"low","pass3"}),"batches")
+    batch_header(B["low"],2*len(ps),64,3,7,3,"any","first",len(low))
+    batch_header(B["pass3"],counts["pass3"]+len(rescues),256,3,7,3,"sharp","first",counts["pass3"])
+    if rescues:
+        batch_header(B["pass12"],len(rescues),256,12,7,3,"sharp","first",len(rescues))
+    groups=("frozen","holdout","large") if name=="retrospective" else (name,)
+    for group in groups:
+        keys=population(group)
+        part={m:main[m] for p in keys for m in (p,p*p)}
+        stats=dict(primary=paired(keys,part),low=paired(keys,low),
+                   columns=[sizes({p**j:main[p**j] for p in keys}) for j in (1,2)])
+        if name=="retrospective":
+            stats.update(controls(group,keys,part,low))
+        need(stats==report["populations"][group],"measurements")
+    print(name,len(ps),"verified pairs, rescued",rescues,flush=True)
+    return low
+
+
+def verify_short(folder):
+    report=read(folder/"short.json")
+    short={}
+    max_even=[0,0]
+    max_c=0
+    repairs=0
+    for key,line in zip(targets("retrospective"),csv_rows(folder,"short",report),strict=True):
+        p,j,m,*r=map(dec,line)
+        need((p,j,m)==key and len(r)==24,"repair ID")
+        s=evidence(r[:12],m,256,False,j==1)
+        need(s is not None,"missing initial word")
+        short[m]=s
+        fail=37*(s[-1]+s[-1]%2)**3>1310**3*m
+        need(fail==any(r[12:]),"repair condition")
+        if fail:
+            s=evidence(r[12:],m,256,True,m<=10000000)
+            repairs+=1
+            max_c=max(max_c,r[14])
+        max_even[j-1]=max(max_even[j-1],s[-1]+s[-1]%2)
+    need(report["repairs"]==repairs and report["max_c"]==max_c and
+         report["max_even"]==max_even,"repair counts")
+    for group in ("frozen","holdout","large"):
+        need(report["summary"][group]==[sizes({p**j:short[p**j] for p in population(group)})
+             for j in (1,2)],"short measurements")
+    print(repairs,"verified repairs",flush=True)
+
+
+def verify_ablation(folder,low):
+    report=read(folder/"ablation.json")
+    rows=csv_rows(folder,"ablation",report)
+    group=population("holdout")
+    hits=[{}, {}, {}]
+    for p,j,m in targets("holdout"):
+        target,*r=map(dec,next(rows))
+        need(target==m and len(r)==36,"type slot")
+        candidates=[]
+        for i in range(3):
+            block=r[12*i:12*i+12]
+            s=evidence(block,m,64)
+            if s:
+                D=disc(block[:3])
+                need(i==(0 if D<0 else 1+int(isqrt(D)**2==D)),"wrong discriminant class")
+                hits[i][m]=s
+                candidates.append(s)
+        need((m in low)==bool(candidates) and (not candidates or low[m] in candidates),"type union")
+    need([paired(group,d) for d in hits+[low]]==report["by_type"],"type comparison")
+    early,late={},{}
+    for p in population("frozen")[:256]:
+        for m in (p,p*p):
+            target,*r=map(dec,next(rows))
+            need(m==target and len(r)==24,"continuation ID")
+            a,b=evidence(r[:12],m,32),evidence(r[12:],m,32)
+            need(bool(a)==bool(b) and (not a or (b[-1],b)<=(a[-1],a)),"best policy")
+            if a:
+                early[m],late[m]=a,b
+    need(next(rows,None) is None and report["continued"]==changes(late,early),"ablation totals")
+    for i in range(4):
+        batch_header(report["batches"]["filter"+str(i)],512,32,3,7,i,"any","first",len(early))
+
+
+def compile_check(name,tmp):
+    import os
+    target=tmp/name
+    subprocess.run([os.environ.get("CXX","c++"),"-std=c++17","-O3","-DNDEBUG",
+                    str(ROOT/(name+".cpp")),"-o",str(target)],check=True)
+    return target
+
+
+def lower(folder,tmp):
+    r=read(folder/"lower.json")
+    both(r["positive"],37)
+    both(r["negative"],-37)
+    need(r["positive"][-1]==r["negative"][-1]==1310 and r["cap"]==1309,"degree boundary")
+    data=list(map(int,subprocess.check_output([compile_check("check_37",tmp)]).split()))
+    need(data==[r[k] for k in ("triples","norms","differences","sums")]==
+         [11601851,194722,0,0],"lower certificate")
+
+
+def intervals(folder,tmp,full,binomial):
+    if full:
+        gen=compile_check("interval",tmp)
+        checker=compile_check("check_interval",tmp)
+        bounds=compile_check("limits",tmp)
+        need(subprocess.check_output([bounds]).split()==[b"435734",b"52677670762"],"width")
+    for P in (10000000,100000000):
+        r=read(folder/f"interval-{P}-sharp.json")
+        need([r["limit"],r["H"],r["L"],r["policy"],r["counts"]["missing"]]==
+             [P,256,64,"sharp",0] and r["checked"]["count"]==P//2,"interval scope")
+        for m,s in r["fixtures"].items():
+            both(s,dec(m))
+        if not full:
+            continue
+        selected={int(m):s for m,s in r["fixtures"].items()}
+        names=("prospective",) if P==100000000 else ("retrospective","prefix")
+        for name in names:
+            for row in csv_rows(folder,name,read(folder/(name+".json"))):
+                if row[3]=="dense":
+                    m=dec(row[2])
+                    s=list(map(dec,row[8:16]))
+                    need(selected.setdefault(m,s)==s,"inconsistent projection")
+        pick=tmp/"pick"
+        pick.write_text("".join(str(m)+"\n" for m in sorted(selected)))
+        digest=hashlib.sha256()
+        with (tmp/"selected").open("wb") as file, subprocess.Popen(
+                [gen,str(P),"256","64","sharp"],stdout=subprocess.PIPE,stderr=subprocess.PIPE) as src, \
+                subprocess.Popen([checker,str(P),pick,"sharp"],stdin=subprocess.PIPE,
+                                 stderr=subprocess.PIPE,stdout=file) as dst:
+            for chunk in iter(lambda:src.stdout.read(1<<20),b""):
+                digest.update(chunk)
+                dst.stdin.write(chunk)
+            dst.stdin.close()
+            counts=src.stderr.read().split()
+            checks=dst.stderr.read().split()
+            need(src.wait()==0 and dst.wait()==0,"generator or checker failed")
+        need(digest.hexdigest()==r["sha256"],"stream digest")
+        need(list(map(int,counts))==[r["counts"][k] for k in
+                "missing last_c forms zero_A points collisions over max".split()],"generator totals")
+        need(list(map(int,checks))==[r["checked"][k] for k in
+                "count positive negative equal".split()],"moment totals")
+        payload=(tmp/"selected").read_bytes()
+        need(sha(payload)==r["selection"] and len(payload)==len(selected)*36 and
+             {m:s for m,*s in RECORD.iter_unpack(payload)}==selected,"selection records")
+        print(P//2,"odd magnitudes regenerated and checked on both signs",flush=True)
+        if binomial and P==10000000:
+            with subprocess.Popen([gen,str(P),"256","64","sharp"],
+                                  stdout=subprocess.PIPE,stderr=subprocess.PIPE) as src:
+                need(binomial_stream(src.stdout,P)==r["sha256"] and src.wait()==0,"Taylor stream")
+            print("Taylor pass complete",flush=True)
+
+
+PANELS=("retrospective","prefix","prospective")
+SEARCHES=(*PANELS,"short","ablation","orbit")
+JOBS=(*SEARCHES,"lower","interval-10000000-sharp","interval-100000000-sharp")
+
+
+def payloads(folder):
+    names=["plan.json","exclusion.json.gz"]+[s+".json" for s in JOBS]+[s+".csv.gz" for s in SEARCHES]
+    for name in names:
+        b=(folder/name).read_bytes()
+        if name.endswith(".gz"):
+            b=gzip.decompress(b)
+        yield name,dict(bytes=len(b),sha256=sha(b))
+
+
+def verify_manifest(manifest,compare=None):
+    v=read(manifest)
+    folder=manifest.parent
+    need(v["schema"]==1 and v["baseline"]=="9bd9c3692a6d6ba127befa3edd3b479e5949a7f9"
+         and v["workers"]==3 and v["shard"]==1000,"manifest version")
+    need(sha((ROOT.parent/"cycle2/results/manifest.json").read_bytes())==
+         "b5575d40b7b6d59ad29d5f0f3e62a78a8eb431ec395d6331354084cde912b4fa","baseline manifest")
+    code={p.name:sha(p.read_bytes()) for p in ROOT.iterdir() if p.suffix in (".cpp",".hpp",".py")}
+    need(v["sources"]==code and v["files"]==dict(payloads(folder)),"fingerprints")
+    if compare:
+        need(v["files"]==dict(payloads(compare)),"independent reproduction differs")
+    for job in JOBS:
+        info=read(folder/(job+".time.json"))
+        if job in SEARCHES:
+            need(info["workers"]==v["workers"],"worker provenance")
+            for attempt in info.get("batches",{}).values():
+                need(attempt.get("workers",3)==3,"batch workers")
+        meta=read(folder/(job+".json"))
+        for r in meta.get("batches",{}).values():
+            if "attempts" in r:
+                need(r["status"]=="complete" and r["completed"]==r["expected"]==
+                     (r["attempts"]+999)//1000,"missing partition")
+    return folder
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest",type=Path)
+    parser.add_argument("--full",action="store_true",help="also rebuild both dense streams")
+    parser.add_argument("--binomial",action="store_true",help="add the full and 10M Taylor passes")
+    parser.add_argument("--compare",type=Path,help="also compare raw payloads in another directory")
+    args=parser.parse_args()
+    folder=verify_manifest(args.manifest,args.compare)
+    populations(folder)
+    with tempfile.TemporaryDirectory() as td:
+        tmp=Path(td)
+        lower(folder,tmp)
+        print("degree 1309 exhausted, both signs attained at 1310",flush=True)
+        verify_negative(decompress(folder/"exclusion.json.gz"))
+        print("1606 signed exclusions, height 40 coverage",verify_orbit(folder)["40"],flush=True)
+        low=verify_panel(folder,"retrospective")
+        verify_panel(folder,"prefix")
+        verify_panel(folder,"prospective")
+        verify_short(folder)
+        verify_ablation(folder,low)
+        intervals(folder,tmp,args.full or args.binomial,args.binomial)
+    if not (args.full or args.binomial):
+        print("Dense streams checked on projections and fixtures only. Use --full for every ID.")
+    print("PASS")
+
+
+if __name__=="__main__":
+    main()
