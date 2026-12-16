@@ -1,0 +1,41 @@
+{
+  "algorithm": [
+    "65b6e1d4c308a6daf5f180d96db993b32f7d2ff1b0288f8532e734f61bbc2732",
+    "d6dc82e508fa65e99846f65bcc5cd9b25f92b2fb829ea9792d7ba93523478e89",
+    "cf324d9b44f39b8294f5f4eb524687d6bc6f496fbad56e3e0146d7ee356e7ff5"
+  ],
+  "coefficients": [
+    "-1",
+    "1"
+  ],
+  "degree_cap": "269",
+  "engine": "triples",
+  "exact_weight": 8,
+  "expected": [
+    0
+  ],
+  "finished": [
+    0
+  ],
+  "novelty": "not_checked",
+  "partition": "(norm // 8) % parts",
+  "replay": "python3 -m jets sweep --engine triples --degree 269 --parts 1 --coefficients=-1,1",
+  "results": {
+    "-1": {
+      "status": "absent_within_cap"
+    },
+    "1": {
+      "status": "absent_within_cap"
+    }
+  },
+  "schema": 1,
+  "sign": "signed targets, minimal even translations",
+  "stats": {
+    "above_window": 3922511,
+    "norms": 7469,
+    "outside_request": 234,
+    "product_pairs": 3922745,
+    "unsigned_triples": 98021
+  },
+  "status": "complete"
+}

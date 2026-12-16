@@ -1,0 +1,97 @@
+{
+  "algorithm": [
+    "65b6e1d4c308a6daf5f180d96db993b32f7d2ff1b0288f8532e734f61bbc2732",
+    "d6dc82e508fa65e99846f65bcc5cd9b25f92b2fb829ea9792d7ba93523478e89",
+    "cf324d9b44f39b8294f5f4eb524687d6bc6f496fbad56e3e0146d7ee356e7ff5"
+  ],
+  "coefficients": [
+    "-1",
+    "1"
+  ],
+  "degree_cap": "270",
+  "engine": "quartets",
+  "exact_weight": 8,
+  "expected": [
+    0
+  ],
+  "finished": [
+    0
+  ],
+  "novelty": "not_checked",
+  "partition": "whole stream",
+  "replay": "python3 -m jets sweep --engine quartets --degree 270 --parts 1 --coefficients=-1,1",
+  "results": {
+    "-1": {
+      "representatives": 1,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "270",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "quartets",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "13",
+          "19",
+          "36",
+          "128",
+          "133",
+          "269",
+          "270"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        "weight": 8
+      }
+    },
+    "1": {
+      "representatives": 1,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "270",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "quartets",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "1",
+          "137",
+          "142",
+          "234",
+          "251",
+          "257",
+          "270"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "weight": 8
+      }
+    }
+  },
+  "schema": 1,
+  "sign": "signed targets, minimal even translations",
+  "stats": {
+    "accepted": 2,
+    "anchored": 400995,
+    "buckets": 283427,
+    "matched_pairs": 2,
+    "moment_pairs": 1534805,
+    "no_bucket": 12267178,
+    "odd_quartets": 13232835,
+    "outside_request": 1534803,
+    "over_cap": 2
+  },
+  "status": "complete"
+}

@@ -1,0 +1,39 @@
+{
+  "files": {
+    "certificates.json": "e49748acb12432d4398840ebb1f591ad2851f4700ad76f4673ae737ed024c668",
+    "families.json": "5defe26ec5d3d18c847c7b98727a010a523212d6d0d73c183ad01b679351619c",
+    "lengths.json": "7158f653a802e44613e1706d8449d15e38b3954b4a1afe91f1088c2d5b73e683",
+    "lifts.json": "a2f612bf570b6ead0e4b7506fd8a8ff49eda64e4ac9443cf40be7f824e6b4d65",
+    "quartets-269.json": "646c0ba4a0c2a4633a9c146b4938684672d153f1fa04ba03f8bb87f141cdc0cc",
+    "quartets-270.json": "a2ef6ef9d36170ed6f26f428e649f39615973b4cc4e239746e238d5df655af05",
+    "quartets-360.json": "3b1719f32d5fc34afa0ad0faa110188d23cd5abbafeaf6ca82d9931b3f7fba49",
+    "triples-1080.json": "66291026dadfe495281e2e6ee2b2c8e033c3e5aed7230a2071714b0a6186c207",
+    "triples-1800.json": "c711e44a3383fd9a16a5c44cd37fd9ab4b49b9cf5764e0210fbb400fe2e6b155",
+    "triples-269.json": "b2992fe62089714b26afb19ed6dcfa60e80a9e2a29851c44915d29eea236380d",
+    "triples-270.json": "d23c0c938a0496d290a986c7ac24b864e3818ed8426415c3b6f1b26b94133110",
+    "triples-2700.json": "ec9d6c090ca2ee4ed54dbe1af804aec4bf65b84f015e50094b85270db81df765",
+    "triples-360.json": "549fe51a1069481d2f7d9e5a53e063f4ce46a18ab0ffc3956be8a45dbd31dfea",
+    "triples-4050.json": "370759c1bca0d4538a8bfd29e02c40511b9b65fa0234acd2403710227db895d3",
+    "triples-720.json": "8d1b7ff1ebc2ddbed3e884f1840f5c9ed04bf39999f4d23719ea04298a988435"
+  },
+  "novelty": "unresolved",
+  "profile": "research",
+  "schema": 1,
+  "seed": 20261216,
+  "source": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "__main__.py": "eb3a54556b96b2637b7c650ba1cd38cea09d8bdf1cee0e0962b8e2bcd8eaeaac",
+    "audit.py": "e4d3f17920bcb78ac9d0b7b4c6e7cd5ef7de70e76545a18cdae5610a913bd9c7",
+    "construct.py": "2740bf12faaa49e57d2d005fe6be1ed9428c08cb71db9ef7054ca0181ce41d03",
+    "core.py": "d6dc82e508fa65e99846f65bcc5cd9b25f92b2fb829ea9792d7ba93523478e89",
+    "cost.py": "d58b3e20a28a3c5e150f2ca8d3569d62e0342e8bedc7959eb01fe0cfff83f9ca",
+    "dp.py": "31eea3c8f7ce62dbf827c6999ee3b331d4373aaab0691e986519b056b4d83924",
+    "experiments.py": "5a9912e3cc8b805a69382d2632888ef9624326349ba6ac847854223b5351df0d",
+    "families.py": "c64c23ba3e3598029d905a0a09c0a26e75e2e67f7fe3114cbc2c348544e2e631",
+    "length.py": "499e6b1a086f0a31ff972fe9963bf78d59537a61cf828d2be856862418cf9bb2",
+    "lift.py": "a2dfe73746f8ddce5d5aec912df681a824e995e7f9b63a5d4b64d64178906420",
+    "records.py": "65b6e1d4c308a6daf5f180d96db993b32f7d2ff1b0288f8532e734f61bbc2732",
+    "search.py": "cf324d9b44f39b8294f5f4eb524687d6bc6f496fbad56e3e0146d7ee356e7ff5",
+    "solve.py": "f525b3ee88e6926ff50ba24886a591b196bbea0c9a669397cf4ab4f86305b799"
+  }
+}

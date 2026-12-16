@@ -1,0 +1,445 @@
+{
+  "algorithm": [
+    "65b6e1d4c308a6daf5f180d96db993b32f7d2ff1b0288f8532e734f61bbc2732",
+    "d6dc82e508fa65e99846f65bcc5cd9b25f92b2fb829ea9792d7ba93523478e89",
+    "cf324d9b44f39b8294f5f4eb524687d6bc6f496fbad56e3e0146d7ee356e7ff5"
+  ],
+  "coefficients": [
+    "-36481",
+    "-29929",
+    "-26569",
+    "-11449",
+    "-6241",
+    "-5329",
+    "-3721",
+    "-2809",
+    "-2209",
+    "-361",
+    "-233",
+    "-193",
+    "-157",
+    "-139",
+    "-41",
+    "-37",
+    "37",
+    "41",
+    "139",
+    "157",
+    "193",
+    "233",
+    "361",
+    "2209",
+    "2809",
+    "3721",
+    "5329",
+    "6241",
+    "11449",
+    "26569",
+    "29929",
+    "36481"
+  ],
+  "degree_cap": "1080",
+  "engine": "triples",
+  "exact_weight": 8,
+  "expected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "finished": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "novelty": "not_checked",
+  "partition": "(norm // 8) % parts",
+  "replay": "python3 -m jets sweep --engine triples --degree 1080 --parts 12 --coefficients=-36481,-29929,-26569,-11449,-6241,-5329,-3721,-2809,-2209,-361,-233,-193,-157,-139,-41,-37,37,41,139,157,193,233,361,2209,2809,3721,5329,6241,11449,26569,29929,36481",
+  "results": {
+    "-11449": {
+      "status": "absent_within_cap"
+    },
+    "-139": {
+      "status": "absent_within_cap"
+    },
+    "-157": {
+      "status": "absent_within_cap"
+    },
+    "-193": {
+      "representatives": 2,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "910",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "3",
+          "485",
+          "502",
+          "790",
+          "851",
+          "863",
+          "910"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "-193"
+        ],
+        "weight": 8
+      }
+    },
+    "-2209": {
+      "representatives": 2,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "774",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "1",
+          "521",
+          "536",
+          "660",
+          "691",
+          "757",
+          "774"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "-2209"
+        ],
+        "weight": 8
+      }
+    },
+    "-233": {
+      "representatives": 2,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "944",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "13",
+          "313",
+          "350",
+          "692",
+          "739",
+          "921",
+          "944"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "-233"
+        ],
+        "weight": 8
+      }
+    },
+    "-26569": {
+      "status": "absent_within_cap"
+    },
+    "-2809": {
+      "representatives": 8,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "804",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "61",
+          "137",
+          "266",
+          "420",
+          "511",
+          "781",
+          "804"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "-2809"
+        ],
+        "weight": 8
+      }
+    },
+    "-29929": {
+      "status": "absent_within_cap"
+    },
+    "-361": {
+      "status": "absent_within_cap"
+    },
+    "-36481": {
+      "status": "absent_within_cap"
+    },
+    "-37": {
+      "status": "absent_within_cap"
+    },
+    "-3721": {
+      "status": "absent_within_cap"
+    },
+    "-41": {
+      "status": "absent_within_cap"
+    },
+    "-5329": {
+      "representatives": 2,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "734",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "1",
+          "379",
+          "384",
+          "660",
+          "677",
+          "721",
+          "734"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "-5329"
+        ],
+        "weight": 8
+      }
+    },
+    "-6241": {
+      "status": "absent_within_cap"
+    },
+    "11449": {
+      "status": "absent_within_cap"
+    },
+    "139": {
+      "status": "absent_within_cap"
+    },
+    "157": {
+      "status": "absent_within_cap"
+    },
+    "193": {
+      "representatives": 2,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "910",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "47",
+          "59",
+          "120",
+          "408",
+          "425",
+          "907",
+          "910"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "193"
+        ],
+        "weight": 8
+      }
+    },
+    "2209": {
+      "representatives": 2,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "774",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "17",
+          "83",
+          "114",
+          "238",
+          "253",
+          "773",
+          "774"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "2209"
+        ],
+        "weight": 8
+      }
+    },
+    "233": {
+      "representatives": 2,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "944",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "23",
+          "205",
+          "252",
+          "594",
+          "631",
+          "931",
+          "944"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "233"
+        ],
+        "weight": 8
+      }
+    },
+    "26569": {
+      "status": "absent_within_cap"
+    },
+    "2809": {
+      "representatives": 8,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "804",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "23",
+          "293",
+          "384",
+          "538",
+          "667",
+          "743",
+          "804"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "2809"
+        ],
+        "weight": 8
+      }
+    },
+    "29929": {
+      "status": "absent_within_cap"
+    },
+    "361": {
+      "status": "absent_within_cap"
+    },
+    "36481": {
+      "status": "absent_within_cap"
+    },
+    "37": {
+      "status": "absent_within_cap"
+    },
+    "3721": {
+      "status": "absent_within_cap"
+    },
+    "41": {
+      "status": "absent_within_cap"
+    },
+    "5329": {
+      "representatives": 2,
+      "status": "minimum_degree_at_weight",
+      "witness": {
+        "degree": "734",
+        "n": 4,
+        "novelty": "not_checked",
+        "schema": 1,
+        "source": "triples",
+        "status": "verified_witness",
+        "support": [
+          "0",
+          "13",
+          "57",
+          "74",
+          "350",
+          "355",
+          "733",
+          "734"
+        ],
+        "target": [
+          "0",
+          "0",
+          "0",
+          "5329"
+        ],
+        "weight": 8
+      }
+    },
+    "6241": {
+      "status": "absent_within_cap"
+    }
+  },
+  "schema": 1,
+  "sign": "signed targets, minimal even translations",
+  "stats": {
+    "above_window": 1077216736,
+    "accepted": 32,
+    "matched_pairs": 16,
+    "norms": 131679,
+    "outside_request": 2916187,
+    "product_pairs": 1080132939,
+    "unsigned_triples": 6524595
+  },
+  "status": "complete"
+}

@@ -1,0 +1,28 @@
+{
+  "files": [
+    "results/triples-269.json",
+    "results/quartets-269.json",
+    "results/triples-270.json",
+    "results/quartets-270.json",
+    "results/triples-360.json",
+    "results/quartets-360.json",
+    "results/triples-720.json",
+    "results/triples-1080.json",
+    "results/triples-1800.json",
+    "results/triples-2700.json",
+    "results/triples-4050.json"
+  ],
+  "seconds": {
+    "quartets-269": 1.414,
+    "quartets-270": 1.411,
+    "quartets-360": 5.387,
+    "triples-1080": 3.672,
+    "triples-1800": 18.51,
+    "triples-269": 0.042,
+    "triples-270": 0.042,
+    "triples-2700": 68.203,
+    "triples-360": 0.189,
+    "triples-4050": 279.867,
+    "triples-720": 1.169
+  }
+}

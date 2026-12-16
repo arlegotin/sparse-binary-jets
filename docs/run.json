@@ -1,0 +1,34 @@
+{
+  "command": "python3 -m jets audit --profile research --out results --workers 3",
+  "cpu_seconds": 412.295,
+  "elapsed": 149.692,
+  "machine": "arm64",
+  "manifest_sha256": "d029220771b4e6a6b589d1ef8ffd702a03df91dc897bef9a1d0ac88e7999f9bf",
+  "maxrss": [
+    330514432,
+    227295232
+  ],
+  "method": "getrusage self and children separately, bytes on macOS, KiB on Linux",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "release": "25.6.0",
+  "resume": false,
+  "seconds": {
+    "certificates": 0.032,
+    "families": 0.657,
+    "lengths": 0.534,
+    "lifts": 2.766,
+    "quartets-269": 1.591,
+    "quartets-270": 1.699,
+    "quartets-360": 5.809,
+    "triples-1080": 1.55,
+    "triples-1800": 7.363,
+    "triples-269": 0.045,
+    "triples-270": 0.053,
+    "triples-2700": 26.025,
+    "triples-360": 0.179,
+    "triples-4050": 100.679,
+    "triples-720": 0.703
+  },
+  "system": "Darwin",
+  "workers": 3
+}
