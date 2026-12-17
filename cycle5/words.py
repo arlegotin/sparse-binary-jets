@@ -166,7 +166,14 @@ class Line:
         R = Fraction(hi[0] - lo[0], abs(T))
         offset = hi[1] - lo[1] + (lo[1] + int(s < 0)) % 2 - R * a
         require(R == price(self.v, self.U), "limiting span")
-        return dict(sign=s, residue=str(a), exceptions=bad, offset=encode_fraction(offset))
+        return dict(
+            sign=s,
+            residue=str(a),
+            c=numbers(first),
+            d=numbers(step),
+            exceptions=bad,
+            offset=encode_fraction(offset),
+        )
 
     def record(self):
         m, T = self.target()
